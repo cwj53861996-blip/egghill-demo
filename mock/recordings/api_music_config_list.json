@@ -1,0 +1,5 @@
+{
+  "path": "/api/music/config/list",
+  "recordedAt": "2026-10-29T00:00:00.000Z",
+  "body": { "code": 200, "message": "ok", "data": [] }
+}

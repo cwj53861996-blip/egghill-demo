@@ -1,0 +1,25 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "plaza": {
+      "general": [
+        { "id": "v-kangxiaojie", "name": "康小偈", "platform": "Suno", "tone": "男声中音区", "tags": ["流行", "叙事"] },
+        { "id": "v-yanzao", "name": "烟嗓女声", "platform": "Mureka", "tone": "女声低音区胸腔", "tags": ["蓝调", "沧桑"] },
+        { "id": "v-qingche", "name": "清澈童声", "platform": "Suno", "tone": "童声明亮", "tags": ["儿歌", "清澈"] },
+        { "id": "v-shaya", "name": "沙哑男声", "platform": "Suno", "tone": "男声沙哑", "tags": ["摇滚", "颗粒感"] },
+        { "id": "v-yujie", "name": "温柔御姐", "platform": "Mureka", "tone": "女声温柔", "tags": ["抒情", "轻熟"] },
+        { "id": "v-shaonian", "name": "少年清亮", "platform": "Suno", "tone": "少年音清亮", "tags": ["校园", "元气"] }
+      ],
+      "styled": [
+        { "id": "v-yaogun", "name": "摇滚撕裂嗓", "platform": "Suno", "tone": "高亢撕裂", "tags": ["摇滚", "爆发"] },
+        { "id": "v-xiqiang", "name": "古风戏腔", "platform": "Mureka", "tone": "戏腔婉转", "tags": ["古风", "国潮"] },
+        { "id": "v-dianyin", "name": "电音机器人", "platform": "Suno", "tone": "电子变声", "tags": ["电子", "未来感"] }
+      ]
+    },
+    "mine": [
+      { "id": "m-01", "name": "我的试音-01", "platform": "Suno", "tone": "试录小样", "tags": ["草稿"], "status": "草稿" },
+      { "id": "m-02", "name": "项目主唱音色", "platform": "Mureka", "tone": "项目定制", "tags": ["已上线"], "status": "已发布" }
+    ]
+  }
+}

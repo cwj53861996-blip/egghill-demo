@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock 场景控制台 - MeraAI 原型</title>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <style>
+    .console {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+
+    .sub {
+      color: var(--mera-color-text-muted);
+      font-size: 13px;
+      margin: 0 0 22px;
+    }
+
+    .panel {
+      background: var(--mera-color-surface);
+      border: 1px solid var(--mera-color-border);
+      border-radius: var(--mera-radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    .state-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    .state-row span:last-child {
+      color: var(--mera-color-primary);
+      font-weight: 600;
+    }
+
+    .flow {
+      margin-bottom: 18px;
+    }
+
+    .flow h3 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .scenario-btn {
+      border: 1px solid var(--mera-color-border);
+      background: transparent;
+      color: var(--mera-color-text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      margin: 0 8px 8px 0;
+      cursor: pointer;
+    }
+
+    .scenario-btn.active {
+      border-color: var(--mera-color-primary);
+      color: var(--mera-color-primary);
+      background: rgba(163, 230, 53, 0.08);
+    }
+
+    .scenario-desc {
+      font-size: 12px;
+      color: var(--mera-color-text-muted);
+      margin: 2px 0 6px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--mera-color-text-muted);
+      line-height: 1.8;
+    }
+
+    .hint a {
+      color: var(--mera-color-primary);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="console">
+    <h1>Mock 场景控制台</h1>
+    <p class="sub">本地演示专用：切换后立即生效，所有提交类请求都不会触达线上。</p>
+
+    <div class="panel">
+      <h2>演示账号状态（本地）</h2>
+      <div id="state-box">加载中…</div>
+      <p style="margin:12px 0 0"><button class="scenario-btn" id="reset-btn">重置演示数据</button></p>
+    </div>
+
+    <div class="panel">
+      <h2>异常场景切换</h2>
+      <div id="flows-box">加载中…</div>
+    </div>
+
+    <div class="panel">
+      <h2>使用说明</h2>
+      <p class="hint">
+        1. 「正常流程」下，登录/认证/创建音色/支付按成功流转，数据只写入本地 `mock/state.json`。<br>
+        2. 切到异常场景后，在镜像页（如音色库创建音色）操作即可看到对应报错文案。<br>
+        3. 场景与需求条目的对应关系见 <a href="/docs/需求清单.md">docs/需求清单.md</a> 与 <a href="/docs/组件说明.md">docs/组件说明.md</a>。<br>
+        4. mock 模式完全离线：未录制接口返回空数据；用 `npm run record` 登录浏览页面可录制真实形状数据供回放。
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    const flows = ["login", "auth", "voice", "pay", "generic"];
+    const flowNames = { login: "登录/登出", auth: "认证", voice: "音色（创建/收藏等）", pay: "支付/积分", generic: "其他提交" };
+
+    async function loadState() {
+      const res = await fetch("/__mock__/state");
+      const { state, scenarios } = await res.json();
+      document.getElementById("state-box").innerHTML = `
+        <div class="state-row"><span>昵称</span><span>${state.nickname}</span></div>
+        <div class="state-row"><span>积分</span><span>${state.points}</span></div>
+        <div class="state-row"><span>认证状态</span><span>${state.auth}</span></div>
+        <div class="state-row"><span>已创建音色</span><span>${state.voices.length}</span></div>
+        <div class="state-row"><span>演示订单</span><span>${state.orders.length}</span></div>`;
+      const defs = scenarios.definitions;
+      document.getElementById("flows-box").innerHTML = flows.map((flow) => {
+        const current = scenarios.active[flow] ?? scenarios.active.global ?? "normal";
+        const buttons = Object.entries(defs)
+          .filter(([name, def]) => !def.appliesTo || def.appliesTo.includes(flow) || def.appliesTo.includes("*"))
+          .map(([name, def]) => `<button class="scenario-btn ${name === current ? "active" : ""}" data-flow="${flow}" data-scenario="${name}" title="${def.desc}">${def.label}</button>`)
+          .join("");
+        const activeDef = defs[current];
+        return `<div class="flow"><h3>${flowNames[flow]}（当前：${activeDef?.label ?? current}）</h3>${activeDef?.desc ? `<p class="scenario-desc">${activeDef.desc}</p>` : ""}${buttons}</div>`;
+      }).join("");
+      document.querySelectorAll(".scenario-btn[data-flow]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await fetch("/__mock__/scenario", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ flow: btn.dataset.flow, scenario: btn.dataset.scenario })
+          });
+          loadState();
+        });
+      });
+    }
+
+    document.getElementById("reset-btn").addEventListener("click", async () => {
+      await fetch("/__mock__/reset", { method: "POST" });
+      loadState();
+    });
+
+    loadState();
+  </script>
+</body>
+
+</html>

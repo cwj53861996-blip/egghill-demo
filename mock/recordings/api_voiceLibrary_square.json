@@ -1,0 +1,55 @@
+{
+  "path": "/api/voiceLibrary/square",
+  "recordedAt": "2026-10-29T00:00:00.000Z",
+  "body": {
+    "code": 200,
+    "message": "ok",
+    "data": {
+      "rows": [
+        {
+          "id": 101, "providerId": "mureka-101", "provider": "mureka", "coverModel": "mureka",
+          "name": "烟嗓女声", "description": "女声低音区胸腔共鸣，适合蓝调与沧桑系曲目",
+          "tags": ["蓝调", "沧桑"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:00:00Z"
+        },
+        {
+          "id": 102, "providerId": "mureka-102", "provider": "mureka", "coverModel": "mureka",
+          "name": "清澈童声", "description": "童声明亮通透，适合儿歌与广告旁白",
+          "tags": ["儿歌", "清澈"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:05:00Z"
+        },
+        {
+          "id": 103, "providerId": "mureka-103", "provider": "mureka", "coverModel": "mureka",
+          "name": "温柔御姐", "description": "女声温柔细腻，适合抒情慢歌",
+          "tags": ["抒情", "轻熟"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:10:00Z"
+        },
+        {
+          "id": 104, "providerId": "mureka-104", "provider": "mureka", "coverModel": "mureka",
+          "name": "沙哑男声", "description": "男声沙哑有颗粒感，适合摇滚现场",
+          "tags": ["摇滚", "颗粒感"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:15:00Z"
+        },
+        {
+          "id": 105, "providerId": "mureka-105", "provider": "mureka", "coverModel": "mureka",
+          "name": "少年清亮", "description": "少年音清亮有元气，适合校园民谣",
+          "tags": ["校园", "元气"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:20:00Z"
+        },
+        {
+          "id": 106, "providerId": "mureka-106", "provider": "mureka", "coverModel": "mureka",
+          "name": "古风戏腔", "description": "戏腔婉转悠扬，适合古风国潮曲目",
+          "tags": ["古风", "国潮"], "style": "", "status": "ready",
+          "isPublished": true, "isFavorited": false, "previewUrl": "", "avatarUrl": "",
+          "createdAt": "2026-10-20T10:25:00Z"
+        }
+      ],
+      "total": 6
+    }
+  }
+}

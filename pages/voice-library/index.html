@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音色库原型 - MeraAI</title>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <style>
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 28px 60px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--mera-color-text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--mera-color-primary);
+      color: #0d0f12;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: none;
+      background: transparent;
+      color: var(--mera-color-text-muted);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--mera-color-primary);
+      color: #0d0f12;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--mera-color-border);
+    }
+
+    .select {
+      background: var(--mera-color-surface);
+      color: var(--mera-color-text);
+      border: 1px solid var(--mera-color-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mera-color-surface);
+      border: 1px solid var(--mera-color-border);
+      border-radius: 10px;
+      padding: 9px 14px;
+    }
+
+    .search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--mera-color-text);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .voice-card {
+      background: var(--mera-color-surface);
+      border: 1px solid var(--mera-color-border);
+      border-radius: var(--mera-radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .avatar {
+      aspect-ratio: 4 / 4.4;
+      display: grid;
+      place-items: center;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .info {
+      padding: 12px 14px 6px;
+    }
+
+    .info h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .info p {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--mera-color-text-muted);
+    }
+
+    .platform {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--mera-color-primary);
+      color: var(--mera-color-primary);
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--mera-color-border);
+      color: var(--mera-color-text);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px 14px;
+    }
+
+    .detail-btn {
+      background: transparent;
+      border: 1px solid var(--mera-color-border);
+      color: var(--mera-color-text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .detail-btn:hover {
+      border-color: var(--mera-color-primary);
+      color: var(--mera-color-primary);
+    }
+
+    .empty {
+      padding: 60px 0;
+      text-align: center;
+      color: var(--mera-color-text-muted);
+    }
+
+    dialog {
+      background: var(--mera-color-surface);
+      color: var(--mera-color-text);
+      border: 1px solid var(--mera-color-border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      width: 360px;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    dialog h2 {
+      margin: 0 0 6px;
+    }
+
+    dialog .meta {
+      color: var(--mera-color-text-muted);
+      font-size: 13px;
+      margin: 0 0 14px;
+    }
+
+    dialog .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    dialog .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--mera-color-border);
+      color: var(--mera-color-text);
+      border-radius: 999px;
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="tabs">
+      <button class="tab active" data-tab="plaza">音色广场</button>
+      <button class="tab" data-tab="mine">我的音色</button>
+    </header>
+
+    <section id="plaza-panel">
+      <div class="toolbar">
+        <button class="chip active" data-group="general">通用音色</button>
+        <button class="chip" data-group="styled">风格化音色</button>
+        <div class="divider"></div>
+        <select id="platform-filter" class="select">
+          <option value="all">全部平台</option>
+          <option value="Suno">Suno</option>
+          <option value="Mureka">Mureka</option>
+        </select>
+        <label class="search">
+          <span>🔍</span>
+          <input id="search-input" type="search" placeholder="搜索音色名称或标签">
+        </label>
+        <button class="ghost-btn" id="filter-btn">筛选</button>
+      </div>
+      <div id="voice-grid" class="grid"></div>
+      <div id="empty-state" class="empty" hidden>没有匹配的音色，换个关键词试试</div>
+    </section>
+
+    <section id="mine-panel" hidden>
+      <div id="mine-grid" class="grid"></div>
+    </section>
+  </div>
+
+  <dialog id="voice-dialog">
+    <h2 id="dialog-name"></h2>
+    <p class="meta" id="dialog-meta"></p>
+    <div class="tag-row" id="dialog-tags"></div>
+    <div class="actions">
+      <button class="ghost-btn" id="dialog-close">关闭</button>
+      <button class="mera-btn-primary">使用音色</button>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { loadMock, openDialog, closeDialog } from "/assets/js/common.js";
+
+    const state = { tab: "plaza", group: "general", platform: "all", keyword: "", data: null };
+    const gradients = [
+      "linear-gradient(150deg,#3b4a5a,#141821)",
+      "linear-gradient(150deg,#5a3b46,#1c1216)",
+      "linear-gradient(150deg,#3b5a4a,#12181c)",
+      "linear-gradient(150deg,#4a3b5a,#181221)"
+    ];
+
+    function cardHTML(voice, index, showStatus) {
+      const statusHTML = showStatus ? `<span class="status">${voice.status}</span>` : `<span class="platform">${voice.platform}</span>`;
+      return `
+        <article class="voice-card">
+          <div class="avatar" style="background:${gradients[index % gradients.length]}"><span>${voice.name.slice(0, 1)}</span></div>
+          <div class="info">
+            <h3>${voice.name}</h3>
+            <p>${voice.tone}</p>
+            ${statusHTML}
+          </div>
+          <div class="card-footer">
+            <button class="detail-btn" data-id="${voice.id}">查看详情</button>
+          </div>
+        </article>`;
+    }
+
+    function currentList() {
+      if (state.tab === "mine") return state.data.mine;
+      return state.data.plaza[state.group] ?? [];
+    }
+
+    function render() {
+      const keyword = state.keyword.trim().toLowerCase();
+      const list = currentList().filter((voice) => {
+        const matchPlatform = state.tab === "mine" || state.platform === "all" || voice.platform === state.platform;
+        const matchKeyword = !keyword || voice.name.toLowerCase().includes(keyword) || voice.tags.some((tag) => tag.toLowerCase().includes(keyword));
+        return matchPlatform && matchKeyword;
+      });
+      const grid = document.getElementById(state.tab === "mine" ? "mine-grid" : "voice-grid");
+      grid.innerHTML = list.map((voice, index) => cardHTML(voice, index, state.tab === "mine")).join("");
+      const emptyState = document.getElementById("empty-state");
+      emptyState.hidden = state.tab !== "plaza" || list.length > 0;
+    }
+
+    function showDetail(id) {
+      const voice = currentList().find((item) => item.id === id);
+      if (!voice) return;
+      document.getElementById("dialog-name").textContent = voice.name;
+      document.getElementById("dialog-meta").textContent = `${voice.platform} · ${voice.tone}`;
+      document.getElementById("dialog-tags").innerHTML = voice.tags.map((tag) => `<span class="status">${tag}</span>`).join("");
+      openDialog(document.getElementById("voice-dialog"));
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.toggle("active", item === tab));
+        state.tab = tab.dataset.tab;
+        document.getElementById("plaza-panel").hidden = state.tab !== "plaza";
+        document.getElementById("mine-panel").hidden = state.tab !== "mine";
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((item) => item.classList.toggle("active", item === chip));
+        state.group = chip.dataset.group;
+        render();
+      });
+    });
+
+    document.getElementById("platform-filter").addEventListener("change", (event) => {
+      state.platform = event.target.value;
+      render();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (event) => {
+      state.keyword = event.target.value;
+      render();
+    });
+
+    document.getElementById("filter-btn").addEventListener("click", () => {
+      state.platform = "all";
+      state.keyword = "";
+      document.getElementById("platform-filter").value = "all";
+      document.getElementById("search-input").value = "";
+      render();
+    });
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest(".detail-btn");
+      if (button) showDetail(button.dataset.id);
+    });
+
+    document.getElementById("dialog-close").addEventListener("click", () => closeDialog(document.getElementById("voice-dialog")));
+
+    state.data = await loadMock("voiceLibrary.plaza").then((payload) => payload.data);
+    render();
+  </script>
+</body>
+
+</html>

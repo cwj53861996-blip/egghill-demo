@@ -1,0 +1,26 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "highlights": [
+      {
+        "id": "demo-1",
+        "title": "Suno AI 音乐生成",
+        "description": "AI 写词 AI 写歌，一键生成原创歌曲",
+        "tag": "音乐生成"
+      },
+      {
+        "id": "demo-2",
+        "title": "AI 歌手 / 音色克隆",
+        "description": "训练专属 AI 歌手，定制声音模型",
+        "tag": "声音定制"
+      },
+      {
+        "id": "demo-3",
+        "title": "AI 翻唱 / 数字人对口型",
+        "description": "AI 翻唱歌曲，生成数字人唱歌视频",
+        "tag": "视频合成"
+      }
+    ]
+  }
+}

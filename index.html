@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans" >
+
+<head>
+  <meta name="google-site-verification" content="b3KYirnAofWikYcQqOuimoc2DOkLv7IlvuAMsVkv08k">
+  <meta name="baidu-site-verification" content="codeva-wy9cvCIDFq">
+
+	<meta charset="UTF-8">
+	<!-- <link rel="icon" type="image/svg+xml" href="favicon.svg"> -->
+	<!-- <link rel="apple-touch-icon" href="favicon.ico"> -->
+
+
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<!-- <meta name="referrer" content="no-referrer" /> -->
+	<meta http-equiv="x-dns-prefetch-control" content="off">
+	<meta http-equiv="Expires" content="0">
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover" />
+	<title>MeraAI - AI音乐创作与推广平台 | Suno AI·可灵·即梦·豆包·Sora·Veo·Kimi·DeepSeek</title>
+	<meta name="description" content="MeraAI是国内领先的AI音乐创作与推广平台。支持Suno AI音乐生成、AI写歌、AI写词、AI歌手训练、AI音色克隆、AI翻唱。集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。提供AI数字人、AI对口型、动作复刻、音轨分离、音乐发行、歌曲推广服务。">
+	<meta name="keywords" content="MeraAI,Suno AI,Suno音乐,AI音乐,AI音乐生成,AI写歌,AI写词,AI歌手,AI音色克隆,声音克隆,AI翻唱,AI数字人,数字人,AI对口型,对口型,动作复刻,AI视频,可灵,Kling,即梦,Jimeng,豆包,Doubao,Sora,Veo,Vidu,PixVerse,Runway,AI影像创作,音乐发行,音乐推广,歌曲推广,音轨分离,AI作曲,AI编曲,虚拟歌手,AI唱歌,AI声音克隆,AI写歌软件,音乐营销,达人推广">
+	<meta name="author" content="MeraAI">
+	<meta name="generator" content="MeraAI">
+
+	<meta name="language" content="zh-CN">
+	<!-- Geo 地理位置优化 -->
+	<meta name="geo.region" content="CN">
+	<meta name="geo.placename" content="中国">
+	<meta name="geo.country" content="China">
+	<meta name="geo.position" content="39.9042;116.4074">
+	<meta name="ICBM" content="39.9042, 116.4074">
+	<meta name="distribution" content="global">
+	<!-- 本地化关键词 -->
+	<meta name="search-targets" content="中国大陆,中文用户,国内AI音乐">
+	<meta name="rating" content="general">
+	<meta name="revisit-after" content="1 days">
+	<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+	<meta name="googlebot" content="index,follow">
+	<meta name="bingbot" content="index,follow">
+	<meta name="yandexbot" content="index,follow">
+	<meta name="sogoubot" content="index,follow">
+	<meta name="sogou" content="index,follow">
+	<meta name="360spider" content="index,follow">
+	<meta name="shenmaspider" content="index,follow">
+	<!-- 规范化链接 -->
+	<link rel="canonical" href="https://ai.hikoon.com">
+
+	<!-- 多语言 hreflang 标签 -->
+	<link rel="alternate" hreflang="x-default" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="zh-CN" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="zh-TW" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="zh" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="en-US" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="en" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ja-JP" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ja" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ko-KR" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ko" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="fr-FR" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="fr" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="de-DE" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="de" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="es-ES" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="es" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ru-RU" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ru" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="pt-BR" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="pt" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ar-SA" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="ar" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="th-TH" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="th" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="vi-VN" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="vi" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="id-ID" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="id" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="hi-IN" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="hi" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="tr-TR" href="https://ai.hikoon.com/">
+	<link rel="alternate" hreflang="tr" href="https://ai.hikoon.com/">
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://ai.hikoon.com/">
+	<meta property="og:title" content="MeraAI - AI音乐创作与推广平台 | Suno AI·可灵·即梦·豆包·Sora·Veo·Kimi·DeepSeek">
+	<meta name="twitter:title" content="MeraAI - AI音乐创作与推广平台 | Suno AI·可灵·即梦·豆包·Sora·Veo·Kimi·DeepSeek">
+	<meta property="og:image" content="https://ai.hikoon.com/og-image.png">
+	<meta property="og:site_name" content="MeraAI">
+	<meta property="og:locale" content="zh_CN">
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://ai.hikoon.com/">
+	<meta name="twitter:title" content="MeraAI - AI音乐创作与推广平台 | Suno AI·可灵·即梦·豆包·Sora·Veo·Kimi·DeepSeek">
+	<meta name="twitter:description" content="MeraAI是国内领先的AI音乐创作与推广平台。支持Suno AI音乐生成、AI写歌、AI歌手训练、AI音色克隆、AI翻唱。集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。提供AI数字人、AI对口型、动作复刻、音乐发行、歌曲推广服务。">
+	<meta name="twitter:image" content="https://ai.hikoon.com/og-image.png">
+
+	<!-- 网站图标 -->
+	<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260828-sidebar-logo-4">
+
+	<!-- Google Fonts: Noto Sans SC + Orbitron -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@200;300;400;500;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<!-- 主题色 -->
+	<meta name="theme-color" content="#000000">
+	<meta name="msapplication-TileColor" content="#000000">
+
+	<!-- 移动端优化 -->
+	<meta name="format-detection" content="telephone=no">
+	<meta name="format-detection" content="email=no">
+	<meta name="format-detection" content="address=no">
+
+  <script type="module" crossorigin src="static/js/main-d72bcdb7.js"></script>
+  <link rel="modulepreload" crossorigin href="static/js/chunks/framework-2cecd420.js">
+  <link rel="modulepreload" crossorigin href="static/js/chunks/core-vendor-20a75585.js">
+  <link rel="stylesheet" href="static/css/index-1023c937.css">
+	<!-- 结构化数据 JSON-LD -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "Mera",
+		"alternateName": ["Mera", "AI音乐创作平台", "Suno AI", "AI数字人", "AI视频生成"],
+		"description": "Mera是国内领先的AI音乐创作与推广平台。支持Suno AI音乐生成、AI写歌、AI歌手训练、AI音色克隆、AI翻唱。集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。提供AI数字人、AI对口型、动作复刻、音轨分离、音乐发行、歌曲推广服务。",
+		"url": "https://ai.hikoon.com",
+		"potentialAction": {
+			"@type": "SearchAction",
+			"target": "https://ai.hikoon.com/search?q={search_term_string}",
+			"query-input": "required name=search_term_string"
+		},
+		"publisher": {
+			"@type": "Organization",
+			"name": "Mera",
+			"url": "https://ai.hikoon.com"
+		},
+		"keywords": ["Mera", "Suno AI", "Suno音乐", "AI音乐", "AI音乐生成", "AI写歌", "AI歌手", "AI音色克隆", "AI翻唱", "AI数字人", "数字人", "AI对口型", "动作复刻", "AI视频", "可灵", "Kling", "即梦", "Jimeng", "豆包", "Doubao", "Sora", "Veo", "Google Veo", "Vidu", "PixVerse", "Gemini", "MiniMax", "DeepSeek", "GLM", "Kimi", "AI大模型", "LLM", "音乐发行", "音乐推广", "歌曲推广", "音轨分离"],
+		"inLanguage": "zh-CN"
+	}
+	</script>
+
+	<!-- 组织结构化数据 - 本地化优化 -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		"name": "Mera",
+		"url": "https://ai.hikoon.com",
+		"logo": "https://ai.hikoon.com/logo.png",
+		"description": "Mera是国内领先的AI音乐创作与推广平台，集成Suno AI、可灵Kling、即梦、豆包、Sora、Google Veo等顶尖AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。提供AI音乐生成、AI数字人、AI对口型、动作复刻、音轨分离、音乐发行、歌曲推广服务。",
+		"sameAs": [
+			"https://www.xiaohongshu.com/user/profile/baiyinyinqing",
+			"https://www.douyin.com/@baiyinyinqing"
+		],
+		"contactPoint": {
+			"@type": "ContactPoint",
+			"contactType": "Customer Support",
+			"availableLanguage": ["Chinese", "English"]
+		},
+		"areaServed": {
+			"@type": "Country",
+			"name": "中国"
+		},
+		"address": {
+			"@type": "PostalAddress",
+			"addressCountry": "CN",
+			"addressLocality": "中国大陆",
+			"addressRegion": "中国"
+		},
+		"geo": {
+			"@type": "GeoCoordinates",
+			"latitude": "39.9042",
+			"longitude": "116.4074"
+		}
+	}
+	</script>
+
+	<!-- 服务产品结构化数据 - 添加地区支持 -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		"name": "MeraAI音乐生成器",
+		"applicationCategory": "MultimediaApplication",
+		"operatingSystem": "Web",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "CNY"
+		},
+		"description": "Mera免费在线AI音乐生成工具。支持Suno AI音乐生成、AI写歌、AI歌手、AI音色克隆、AI翻唱。集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。",
+		"aggregateRating": {
+			"@type": "AggregateRating",
+			"ratingValue": "4.8",
+			"ratingCount": "10000"
+		},
+		"availableLanguage": ["Chinese", "English"],
+		"countriesSupported": "CN",
+		"featureList": ["Suno AI音乐", "AI写词", "AI写歌", "AI歌手", "AI音色克隆", "AI翻唱", "AI数字人", "AI对口型", "动作复刻", "音轨分离", "音乐发行", "音乐推广", "歌曲推广"],
+		"screenshot": "https://ai.hikoon.com/app-screenshot.jpg"
+	}
+	</script>
+
+	<!-- 服务列表结构化数据 -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ItemList",
+		"name": "Mera核心服务",
+		"itemListElement": [
+			{
+				"@type": "ListItem",
+				"position": 1,
+				"name": "Suno AI音乐",
+				"description": "Suno AI音乐生成，AI写词AI写歌，一键生成原创歌曲",
+				"url": "https://ai.hikoon.com/music"
+			},
+			{
+				"@type": "ListItem",
+				"position": 2,
+				"name": "AI歌手 AI音色克隆",
+				"description": "训练专属AI歌手，AI音色克隆，定制声音模型",
+				"url": "https://ai.hikoon.com/aiHuman/aiSinger"
+			},
+			{
+				"@type": "ListItem",
+				"position": 3,
+				"name": "AI翻唱 AI对口型",
+				"description": "AI翻唱歌曲，AI对口型生成数字人唱歌视频",
+				"url": "https://ai.hikoon.com/aiHuman/aiLip"
+			},
+			{
+				"@type": "ListItem",
+				"position": 4,
+				"name": "音乐发行 音乐推广",
+				"description": "专业音乐发行、音乐推广、歌曲推广，对接优质达人资源",
+				"url": "https://ai.hikoon.com/market"
+			},
+			{
+				"@type": "ListItem",
+				"position": 5,
+				"name": "AI视频 可灵·即梦·豆包·Sora·Veo·Vidu",
+				"description": "集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频模型",
+				"url": "https://ai.hikoon.com/video"
+			},
+			{
+				"@type": "ListItem",
+				"position": 6,
+				"name": "音轨分离",
+				"description": "AI智能分离人声和伴奏",
+				"url": "https://ai.hikoon.com/aiHuman/aiAudioSeparate"
+			}
+		]
+	}
+	</script>
+
+	<!-- FAQ结构化数据 -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "Mera支持哪些AI模型？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Mera集成众多顶尖AI模型。AI视频：可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等。AI大模型：Gemini、MiniMax、DeepSeek、GLM、Kimi等。一站式AI创作与推广平台。"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "如何使用MeraAI写歌？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Mera提供强大的AI写歌功能，只需输入歌词或描述，选择音乐风格，AI将快速生成高质量的原创歌曲。支持AI写词、自定义歌词、100+音乐风格选择。"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Mera支持哪些AI视频模型？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Mera集成了可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等顶尖AI视频生成模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型，满足各种创作需求。"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "什么是AI歌手和AI音色克隆？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "AI歌手功能可以训练专属的AI声音模型，AI音色克隆可以复制特定音色。支持AI翻唱，让AI歌手用你喜欢的声音演唱任何歌曲。"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "如何进行音乐发行和音乐推广？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Mera提供专业的音乐发行和音乐推广服务，支持歌曲推广到各大平台，对接抖音、小红书等平台的优质达人资源，帮助您的音乐获得更多曝光。"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "什么是AI对口型唱歌视频？",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "上传人物图片和音频，AI自动生成逼真的对口型唱歌视频，适合音乐MV制作、社交媒体内容创作。"
+				}
+			}
+		]
+	}
+	</script>
+
+	<!-- 本地商家结构化数据 - 增强地理定位 -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "LocalBusiness",
+		"name": "Mera",
+		"alternateName": ["MeraAI音乐", "GoMaxAI", "Suno AI音乐", "AI数字人", "AI视频生成"],
+		"description": "Mera是国内领先的AI音乐创作与推广平台。支持Suno AI音乐生成、AI写词、AI写歌、AI歌手、AI音色克隆、AI翻唱、AI对口型唱歌视频、音轨分离等服务。集成可灵Kling、即梦、豆包Doubao、Sora、Google Veo、Vidu、PixVerse等AI视频模型，支持Gemini、MiniMax、DeepSeek、GLM、Kimi等AI大模型。支持音乐发行、音乐推广、歌曲推广。",
+		"url": "https://ai.hikoon.com",
+		"logo": "https://ai.hikoon.com/logo.png",
+		"image": "https://ai.hikoon.com/og-image.png",
+		"address": {
+			"@type": "PostalAddress",
+			"addressCountry": "CN",
+			"addressLocality": "中国大陆"
+		},
+		"geo": {
+			"@type": "GeoCoordinates",
+			"latitude": "39.9042",
+			"longitude": "116.4074"
+		},
+		"areaServed": {
+			"@type": "Country",
+			"name": "中国"
+		},
+		"priceRange": "¥",
+		"currenciesAccepted": "CNY",
+		"paymentAccepted": "在线支付, 微信支付, 支付宝",
+		"hasOfferCatalog": {
+			"@type": "OfferCatalog",
+			"name": "AI创作服务",
+			"itemListElement": [
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Service",
+						"name": "Suno AI音乐"
+					}
+				},
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Service",
+						"name": "AI歌手 AI音色克隆"
+					}
+				},
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Service",
+						"name": "AI翻唱 AI对口型"
+					}
+				},
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Service",
+						"name": "音乐发行 音乐推广"
+					}
+				},
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Service",
+						"name": "歌曲推广 达人合作"
+					}
+				}
+			]
+		},
+		"sameAs": [
+			"https://www.xiaohongshu.com/user/profile/baiyinyinqing",
+			"https://www.douyin.com/@baiyinyinqing"
+		],
+		"inLanguage": "zh-CN"
+	}
+	</script>
+
+  <meta name="360-site-verification" content="73edaa2159681cb333fc04c8d6d3f9d2">
+  <meta name="sogou_site_verification" content="yBBltXhZgc">
+  <script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?d5b21a104018ec5ec16dabdfde8b2899";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();</script>
+  <script>(function(){
+  var bp = document.createElement('script');
+  var curProtocol = window.location.protocol.split(':')[0];
+  if (curProtocol === 'https') {
+    bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+  } else {
+    bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+  }
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(bp, s);
+})();</script>
+</head>
+
+<body class="dark:bg-black">
+	<div id="app">
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			.main-container {
+				width: 100%;
+				height: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				overflow: hidden;
+			}
+
+			body {
+				background: #fff;
+				margin: 0;
+			}
+
+			.loading {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: transparent;
+				z-index: 9999;
+			}
+
+			.loading-text {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				margin: auto;
+				text-align: center;
+				width: 100%;
+				height: 6.25rem;
+				line-height: 6.25rem;
+				color: #fff;
+
+			}
+
+			.loading-text span {
+				display: inline-block;
+				margin: 0 0.3125rem;
+				font-family: "Quattrocento Sans", sans-serif;
+			}
+
+			.loading-text span:nth-child(1) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 0s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(2) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 0.2s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(3) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 0.4s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(4) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 0.6s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(5) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 0.8s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(6) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 1s infinite linear alternate;
+			}
+
+			.loading-text span:nth-child(7) {
+				filter: blur(0px);
+				animation: blur-text 1.5s 1.2s infinite linear alternate;
+			}
+
+			@keyframes blur-text {
+				0% {
+					filter: blur(0px);
+				}
+
+				100% {
+					filter: blur(0.25rem);
+				}
+			}
+
+			@media (prefers-color-scheme: dark) {
+				body {
+					background: #1a1a1a;
+				}
+			}
+		</style>
+		<div class="main-container ">
+			<!-- <div class="loading">
+				<div class="loading-text" id="loading-text">
+					<span class="loading-text-words">L</span>
+					<span class="loading-text-words">O</span>
+					<span class="loading-text-words">A</span>
+					<span class="loading-text-words">D</span>
+					<span class="loading-text-words">I</span>
+					<span class="loading-text-words">N</span>
+					<span class="loading-text-words">G</span>
+				</div>
+			</div> -->
+		</div>
+
+		
+		<script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+		<script>
+			const now = new Date()
+			const hour = now.getHours()
+			const words = document.querySelectorAll('.loading-text-words')
+			const theme = localStorage.theme
+
+			if (theme) {
+				if (theme === 'dark') {
+					// document.body.style.backgroundColor = '#1F1F38'
+					document.body.style.backgroundColor = '#1a1a1a'
+					for (let i = 0; i < words.length; i++) {
+						const word = words[i]
+						word.style.color = '#fff'
+					}
+				}
+
+				if (theme === 'light') {
+					document.body.style.backgroundColor = '#fff'
+					for (let i = 0; i < words.length; i++) {
+						const word = words[i]
+						word.style.color = '#24272e'
+					}
+				}
+			}
+			else {
+				if (!theme && hour >= 6 && hour <= 20) {
+					document.body.style.backgroundColor = '#fff'
+					for (let i = 0; i < words.length; i++) {
+						const word = words[i]
+						word.style.color = '#24272e'
+					}
+				}
+				else {
+					document.body.style.backgroundColor = '#1F1F38'
+					for (let i = 0; i < words.length; i++) {
+						const word = words[i]
+						word.style.color = '#fff'
+					}
+				}
+			}
+		</script>
+  </div>
+  <script defer src="https://umami.hikoon.com/script.js" data-website-id="e3ae91ed-4547-4185-81c9-a551bab3c21d"></script>
+</body>
+
+</html>
+
+<script>
+// document.querySelector('html').classList.toggle('loading')
+</script>

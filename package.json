@@ -1,0 +1,13 @@
+{
+  "name": "mera-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "mock": "node tools/start.mjs mock",
+    "record": "node tools/start.mjs record",
+    "verify": "node tools/verify-mirror.mjs",
+    "sync": "node tools/crawl-mera.mjs"
+  }
+}

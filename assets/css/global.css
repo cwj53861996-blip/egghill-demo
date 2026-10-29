@@ -1,0 +1,33 @@
+/* 全局主题与通用样式（原型自有，不覆盖 static/ 镜像内容） */
+:root {
+  --mera-color-primary: #a3e635;
+  --mera-color-primary-dark: #84cc16;
+  --mera-color-text: #e5e7eb;
+  --mera-color-text-muted: #9ca3af;
+  --mera-color-bg: #0d0f12;
+  --mera-color-surface: #16181d;
+  --mera-color-border: #2a2e37;
+  --mera-radius-md: 12px;
+  --mera-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mera-font-family);
+  color: var(--mera-color-text);
+  background: var(--mera-color-bg);
+}
+
+.mera-btn-primary {
+  background: var(--mera-color-primary);
+  color: #0d0f12;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mera-btn-primary:hover {
+  background: var(--mera-color-primary-dark);
+}

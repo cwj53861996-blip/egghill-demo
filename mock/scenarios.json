@@ -1,0 +1,73 @@
+{
+  "active": {
+    "global": "normal",
+    "voice": "normal"
+  },
+  "definitions": {
+    "normal": {
+      "label": "正常流程",
+      "desc": "所有提交按成功处理，状态在本地流转（扣积分、生成记录等），不触达线上"
+    },
+    "insufficient_points": {
+      "label": "积分不足",
+      "appliesTo": [
+        "voice",
+        "pay"
+      ],
+      "response": {
+        "code": 400,
+        "message": "积分不足，请充值",
+        "data": null
+      },
+      "desc": "对应需求：创建音色/支付前积分校验"
+    },
+    "auth_rejected": {
+      "label": "审核驳回",
+      "appliesTo": [
+        "auth"
+      ],
+      "response": {
+        "code": 403,
+        "message": "认证审核未通过：资料不完整",
+        "data": null
+      },
+      "desc": "对应需求：企业认证驳回场景"
+    },
+    "pay_failed": {
+      "label": "支付失败",
+      "appliesTo": [
+        "pay"
+      ],
+      "response": {
+        "code": 402,
+        "message": "支付失败，请稍后重试",
+        "data": null
+      },
+      "desc": "对应需求：支付异常场景"
+    },
+    "network_error": {
+      "label": "网络异常",
+      "appliesTo": [
+        "*"
+      ],
+      "response": {
+        "code": 500,
+        "message": "网络异常，请稍后重试",
+        "data": null
+      },
+      "desc": "全局弱网/服务异常演示"
+    },
+    "login_expired": {
+      "label": "登录态失效",
+      "appliesTo": [
+        "*"
+      ],
+      "response": {
+        "code": 401,
+        "message": "请先登录后再进行使用！",
+        "data": null
+      },
+      "desc": "演示 401 触发的登出与重新登录引导"
+    }
+  }
+}
