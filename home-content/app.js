@@ -930,7 +930,8 @@
     event.stopPropagation();
     closePopovers();
     var hostWindow = window.parent !== window ? window.parent : window;
-    hostWindow.location.href = '/asset-center';
+    if (hostWindow.EgghillAssetFiles) hostWindow.EgghillAssetFiles.open();
+    else hostWindow.location.href = '/asset-center';
   });
 
   $('#styleMenu').addEventListener('click', function (event) {

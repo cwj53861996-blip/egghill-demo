@@ -1040,6 +1040,7 @@
   }
 
   function eggRailActiveId() {
+    if (document.documentElement.classList.contains('egg-asset-files-open')) return 'assets';
     var path = location.pathname;
     if (path === '/homePage' || path === '/homePage/') return 'home';
     if (path.indexOf('/digital-humans') === 0) return 'humans';
@@ -1204,6 +1205,11 @@
           return;
         }
         setFlyout(false, false);
+        if (item.id === 'assets') {
+          if (window.EgghillAssetFiles) window.EgghillAssetFiles.open();
+          return;
+        }
+        if (window.EgghillAssetFiles) window.EgghillAssetFiles.close();
         if (location.pathname === item.route) window.scrollTo({ top: 0, behavior: 'smooth' });
         else window.location.href = item.route;
       });
@@ -1455,7 +1461,27 @@
     patchAssetCenter();
   }
 
+  function bindEggAssetFilesNav() {
+    if (window.__eggAssetFilesNavBound) return;
+    window.__eggAssetFilesNavBound = true;
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest || event.target.closest('#eggAssetFiles') || event.target.closest('#eggRailSidebar')) return;
+      var link = event.target.closest('a[href]');
+      var href = link ? (link.getAttribute('href') || '') : '';
+      var actionable = event.target.closest('a, button, .baiyin-menu-item');
+      var label = actionable ? String(actionable.innerText || '').trim().split('\n')[0].trim() : '';
+      var toFiles = href.indexOf('/asset-center') === 0 || label === '我的文件' || label.indexOf('我的文件') === 0;
+      if (!toFiles) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (window.EgghillAssetFiles) window.EgghillAssetFiles.open();
+    }, true);
+  }
+
   function patchAssetCenter() {
+    bindEggAssetFilesNav();
+    if (window.EgghillAssetFiles) window.EgghillAssetFiles.sync();
+    return;
     injectEggAssetFilterStyle();
     if (location.pathname !== '/asset-center' && location.pathname !== '/asset-center/') return;
     if (!window.__eggAssetFilterClickBound) {
@@ -1569,7 +1595,7 @@
     frame = document.createElement('iframe');
     frame.id = FRAME_ID;
     frame.title = 'Egghill 创作首页';
-    frame.src = '/home-content/frame.html?embedded=1&v=20261217-20';
+    frame.src = '/home-content/frame.html?embedded=1&v=20261218-1';
     frame.setAttribute('frameborder', '0');
     Object.assign(frame.style, {
       position: 'absolute',
