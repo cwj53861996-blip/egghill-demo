@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创建数字人 · Egghill</title>
+  <link rel="stylesheet" href="/home-content/create-human.css">
+</head>
+<body>
+  <div class="ambient-page" aria-hidden="true">
+    <aside class="ambient-sidebar">
+      <div class="ambient-brand"><img src="/home-content/assets/egghill-logo.png?v=20261217-1" alt="Egghill"></div>
+      <div class="ambient-create"><span>+</span><b>创建数字人</b></div>
+      <div class="ambient-nav active"><i>⌂</i><span>EGG工作台</span></div>
+      <div class="ambient-nav"><i>▦</i><span>我的数字人</span></div>
+      <div class="ambient-nav"><i>▤</i><span>资产</span></div>
+      <div class="ambient-nav"><i>♫</i><span>词曲库</span></div>
+      <div class="ambient-nav"><i>⌘</i><span>工具箱</span></div>
+      <div class="ambient-nav"><i>◇</i><span>创作者中心</span></div>
+    </aside>
+    <main class="ambient-main">
+      <div class="ambient-tabs"><span class="active">音乐创作</span><span>一键 MV</span><span>数字人</span><span>短视频</span><span>品牌音乐</span></div>
+      <div class="ambient-title"><span class="ambient-orb"></span><h1>Egghill 音乐创作 Agent</h1></div>
+      <div class="ambient-composer">
+        <div class="ambient-plus">+</div>
+        <p>描述你的创作需求，也可以试试 Skill 技能、模板和数字人</p>
+        <div class="ambient-tools"><span>技能</span><span>Agent</span><span>风格</span><span>资产</span><span>模板</span></div>
+      </div>
+      <div class="ambient-cards"><span></span><span></span><span></span><span></span><span></span></div>
+    </main>
+  </div>
+
+  <main class="modal-stage">
+    <div class="stage-message" id="stageMessage" hidden>
+      <button class="stage-message__close" id="closeStageMessage" type="button" aria-label="关闭弹窗">×</button>
+      <span class="stage-message__mark" aria-hidden="true">+</span>
+      <h1>开始创建你的数字人</h1>
+      <p>上传形象、设定声音与性格，让每个作品都有独特的表演者。</p>
+      <button class="primary-button" id="reopenModal" type="button">创建数字人</button>
+      <a class="text-link" href="/homePage">返回 Egghill 首页</a>
+    </div>
+  </main>
+
+  <div class="modal-layer" id="modalLayer">
+    <section class="human-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="关闭创建数字人弹窗">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+
+      <header class="modal-header">
+        <div>
+          <span class="eyebrow"><i></i> EGGHILL DIGITAL HUMAN</span>
+          <h1 id="modalTitle">创建数字人</h1>
+          <p>让形象、声音与性格，成为你的专属创作搭档。</p>
+        </div>
+        <span class="draft-pill" id="modeBadge">新数字人 · 草稿</span>
+      </header>
+
+      <div class="modal-workspace" id="creationForm">
+        <aside class="step-rail" aria-label="创建步骤">
+          <button class="step-button active" type="button" data-step="0" aria-current="step">
+            <span class="step-number">01</span>
+            <span><strong>世界背景</strong><small>选择 TA 所处的世界</small></span>
+          </button>
+          <button class="step-button" type="button" data-step="1">
+            <span class="step-number">02</span>
+            <span><strong>身份与形象</strong><small>完善基础身份与形象</small></span>
+          </button>
+          <button class="step-button" type="button" data-step="2">
+            <span class="step-number">03</span>
+            <span><strong>人设与对话</strong><small>定义性格与相处方式</small></span>
+          </button>
+          <div class="rail-note">
+            <span class="rail-note__spark">✦</span>
+            <p>资料越完整，数字人在写词、演唱与视频创作中的表现越贴合你。</p>
+          </div>
+        </aside>
+
+        <div class="step-content">
+          <section class="step-panel active" data-panel="0">
+            <div class="panel-heading">
+              <div><span>STEP 01</span><h2>TA 生活在怎样的世界？</h2></div>
+              <p>选择现实世界即可快速开始。有特殊设定时，再补充自定义世界规则。</p>
+            </div>
+            <fieldset class="world-section world-section--primary">
+              <legend>世界类型 <em>必填</em></legend>
+              <p>现实世界适合日常陪伴与内容创作；自定义世界适合近未来、科幻、奇幻等特殊设定。</p>
+              <div class="world-type-grid" id="worldTypeChoices" role="group" aria-label="世界类型">
+                <button class="world-type-card selected" type="button" data-world-type="现实世界" aria-pressed="true">
+                  <span><strong>现实世界</strong><small>使用现实中的时间、地点和社会规则，适合日常陪伴与内容创作</small></span><i>✓</i>
+                </button>
+                <button class="world-type-card" type="button" data-world-type="自定义世界" aria-pressed="false">
+                  <span><strong>自定义世界</strong><small>创建近未来、科幻、奇幻或其他拥有特殊规则的世界</small></span><i>✓</i>
+                </button>
+              </div>
+              <div class="world-basic-grid">
+                <label class="field">
+                  <span>当前时间</span>
+                  <input id="worldTimeInput" type="text" maxlength="120" placeholder="例如：2026 年；灾变后第 30 年">
+                </label>
+                <label class="field">
+                  <span>数字人主要活动地点</span>
+                  <input id="worldPlaceInput" type="text" maxlength="160" placeholder="例如：中国上海；云端浮空城">
+                </label>
+              </div>
+              <div class="world-custom" id="customWorldFields" hidden>
+                <label class="field">
+                  <span>世界名称 <em>*</em></span>
+                  <small>用一句话概括这个世界</small>
+                  <input id="worldNameInput" type="text" maxlength="120" placeholder="例如：近未来的数据生命世界">
+                </label>
+                <label class="field">
+                  <span>核心规则 <em>*</em></span>
+                  <small>填写 1–3 条真正影响角色行为的规则</small>
+                  <textarea id="worldRulesInput" rows="3" maxlength="800" placeholder="例如：记忆可以交易，但每次读取都会留下痕迹"></textarea>
+                </label>
+                <div class="settings-grid">
+                  <label class="field">
+                    <span>日常文化与社会感觉</span>
+                    <small>描述人们的相处方式、习惯和社会氛围</small>
+                    <textarea id="worldCultureInput" rows="2" maxlength="240" placeholder="例如：人们重视社区互助，习惯用全息影像交流"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>视觉与感官基调</span>
+                    <small>描述这个世界整体的视觉、声音与氛围</small>
+                    <textarea id="worldToneInput" rows="2" maxlength="240" placeholder="例如：温暖日常、低饱和近未来"></textarea>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="step-panel" data-panel="1" hidden>
+            <div class="panel-heading">
+              <div><span>STEP 02</span><h2>让 TA 拥有清晰的身份</h2></div>
+              <p>填写姓名和性别，并上传一张正方形头像。其他资料创建后仍可调整。</p>
+            </div>
+            <div class="identity-grid">
+              <div class="avatar-studio">
+                <div class="avatar-frame is-placeholder" id="avatarFrame">
+                  <div class="avatar-glow"></div>
+                  <img id="avatarPreview" src="/home-content/assets/digital-human-placeholder.svg" alt="默认数字人形象">
+                  <span class="avatar-status is-waiting"><i></i><span id="avatarStatusText">等待上传形象</span></span>
+                </div>
+                <div class="avatar-actions">
+                  <button class="secondary-button" id="uploadAvatar" type="button">上传形象照片</button>
+                  <button class="icon-button" id="cycleAvatar" type="button" title="换一个示例形象" aria-label="换一个示例形象">↻</button>
+                  <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                </div>
+                <small>建议使用正脸、光线清晰的 JPG / PNG 图片</small>
+              </div>
+              <div class="form-stack">
+                <label class="field">
+                  <span>姓名 <em>*</em></span>
+                  <input id="nameInput" type="text" maxlength="30" value="小芽" placeholder="例如：林夏" autocomplete="off">
+                </label>
+                <div class="field">
+                  <span>性别 <em>*</em></span>
+                  <div class="choice-row" id="genderChoices" role="group" aria-label="数字人性别">
+                    <button class="choice-chip" type="button" data-gender="男" aria-pressed="false">男</button>
+                    <button class="choice-chip" type="button" data-gender="女" aria-pressed="false">女</button>
+                    <button class="choice-chip selected" type="button" data-gender="其他" aria-pressed="true">其他</button>
+                  </div>
+                  <input id="genderCustom" class="field-subinput" type="text" maxlength="20" placeholder="例如：非二元；不设定（不填则保存为“其他”）" aria-label="填写自定义性别" hidden>
+                </div>
+                <div class="field">
+                  <span>形象气质</span>
+                  <div class="choice-row" id="styleChoices">
+                    <button class="choice-chip selected" type="button" data-style="阳光元气">阳光元气</button>
+                    <button class="choice-chip" type="button" data-style="治愈温柔">治愈温柔</button>
+                    <button class="choice-chip" type="button" data-style="清冷质感">清冷质感</button>
+                    <button class="choice-chip" type="button" data-style="国风新声">国风新声</button>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>一句话介绍</span>
+                  <textarea id="bioInput" rows="3" maxlength="120" placeholder="例如：喜欢在清晨唱歌的元气少女，擅长轻快流行与治愈民谣。"></textarea>
+                </label>
+              </div>
+            </div>
+            <div class="threeview-field">
+              <div class="threeview-field__head">
+                <div><span class="field-title">角色三视图 <small>选填</small></span><p>16:9，上传正面、侧面和背面的合成图</p></div>
+                <div class="threeview-actions">
+                  <button class="secondary-button" id="removeThreeView" type="button" hidden>移除三视图</button>
+                  <button class="secondary-button" id="uploadThreeView" type="button">上传三视图</button>
+                </div>
+              </div>
+              <div class="threeview-preview is-empty" id="threeViewFrame">
+                <div class="threeview-empty" id="threeViewEmpty">
+                  <span class="threeview-empty__icon">▢</span>
+                  <strong>上传角色正面、侧面和背面设定图</strong>
+                  <small>建议使用清晰的 16:9 JPG / PNG 图片</small>
+                </div>
+                <img id="threeViewPreview" src="" alt="角色三视图预览" hidden>
+              </div>
+              <input id="threeViewInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </div>
+          </section>
+
+          <section class="step-panel" data-panel="2" hidden>
+            <div class="panel-heading">
+              <div><span>STEP 03</span><h2>TA 是一个怎样的人？</h2></div>
+              <p>描述 TA 的性格、经历以及与你的关系，这些内容会影响后续对话。</p>
+            </div>
+            <div class="personality-block">
+              <span class="field-title">性格关键词</span>
+              <div class="trait-cloud" id="traitCloud">
+                <button class="trait-chip selected" type="button" data-trait="好奇">好奇</button>
+                <button class="trait-chip" type="button" data-trait="幽默">幽默</button>
+                <button class="trait-chip selected" type="button" data-trait="温暖">温暖</button>
+                <button class="trait-chip" type="button" data-trait="直接">直接</button>
+                <button class="trait-chip" type="button" data-trait="浪漫">浪漫</button>
+                <button class="trait-chip" type="button" data-trait="理性">理性</button>
+                <button class="trait-chip" type="button" data-trait="有点倔强">有点倔强</button>
+              </div>
+            </div>
+            <div class="settings-stack">
+              <label class="field">
+                <span>数字人设定 <em>*</em></span>
+                <textarea id="personaInput" rows="5" maxlength="1200" placeholder="例如：她是一名旧城机械师，做事谨慎，擅长修复老旧机器。她曾跟随老师林舟学习，现在正在寻找失踪的老师。她把你当作值得信任的搭档。&#10;可以写：身份、性格、经历、擅长的事、目标、与你的关系"></textarea>
+              </label>
+              <label class="field">
+                <span>擅长与能力</span>
+                <textarea id="skillInput" rows="3" maxlength="160" placeholder="例如：把日常的小情绪写成轻快的流行歌，也擅长给短视频配 15 秒抓耳副歌。"></textarea>
+              </label>
+              <details class="advanced-settings">
+                <summary><span>更多设定</span><small>喜好 · 禁忌 · 表达风格</small></summary>
+                <div class="advanced-settings__body">
+                  <div class="settings-grid">
+                    <label class="field">
+                      <span>稳定喜好与排斥</span>
+                      <textarea id="preferencesInput" rows="2" maxlength="400" placeholder="喜欢和不喜欢的人、事、物、环境、饮食、音乐、影视与审美偏好"></textarea>
+                    </label>
+                    <label class="field">
+                      <span>内容禁忌</span>
+                      <textarea id="taboosInput" rows="2" maxlength="400" placeholder="不愿讨论、创作或公开的内容边界"></textarea>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>基础表达风格</span>
+                    <textarea id="expressionInput" rows="2" maxlength="240" placeholder="温暖直接、克制、活泼；口头禅或高频短语"></textarea>
+                  </label>
+                </div>
+              </details>
+              <label class="agreement-check">
+                <input id="agreementCheck" type="checkbox">
+                <span class="agreement-check__box" aria-hidden="true"></span>
+                <span>我已阅读并同意 <a href="/agreement-page?key=meraDigitalHumanAgreement" target="_blank" rel="noopener">《数字人与肖像使用许可协议》</a></span>
+              </label>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="modal-footer" id="modalFooter">
+        <div class="progress-copy"><strong id="progressLabel">01</strong><span>/ 03</span><i><b id="progressBar"></b></i></div>
+        <div class="draft-status" id="draftStatus"><i></i><span id="draftStatusText">内容会自动保存为草稿</span></div>
+        <div class="footer-actions">
+          <button class="ghost-button" id="prevStep" type="button" disabled>上一步</button>
+          <button class="secondary-button draft-save" id="saveDraft" type="button">保存草稿</button>
+          <button class="primary-button" id="nextStep" type="button">下一步 <span>→</span></button>
+        </div>
+      </footer>
+
+      <section class="success-state" id="successState" hidden>
+        <div class="success-ring"><span>✓</span></div>
+        <span class="eyebrow"><i></i> READY TO CREATE</span>
+        <h2><span id="successName">小芽</span><span id="successSuffix"> 已经准备好了</span></h2>
+        <p id="successIntro">你的新数字人已加入 EGGHILL。现在可以带它写词、演唱，或放进你的第一支作品。</p>
+        <div class="success-card">
+          <img id="successAvatar" src="/home-content/assets/digital-human-placeholder.svg" alt="">
+          <div><strong id="successTitle">小芽</strong><span id="successMeta">阳光元气 · 清亮女声</span><small id="successTraits">好奇 · 温暖</small></div>
+          <i>刚刚创建</i>
+        </div>
+        <div class="success-actions">
+          <button class="ghost-button" id="createAnother" type="button">再创建一个</button>
+          <a class="primary-button" id="successFinish" href="/digital-humans">完成，查看我的数字人 <span>→</span></a>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="/home-content/digital-humans-store.js?v=20261216-1"></script>
+  <script src="/home-content/create-human.js?v=20261216-4"></script>
+</body>
+</html>
