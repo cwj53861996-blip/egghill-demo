@@ -265,6 +265,200 @@ export function demoMusicCapabilitiesFixture() {
   };
 }
 
+
+const DEMO_WORKSPACE_ID = 1;
+const DEMO_MUSIC_PREVIEW_URL = "/assets/demo/music/demo-preview.wav";
+
+const DEMO_MUSIC_WORKS = [
+  {
+    id: 9701,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "suno",
+    modelCode: "music_model_suno",
+    modelVersionCode: "chirp-hawk",
+    status: 2,
+    title: "晚风说晚安",
+    prompt: "海边的晚风轻轻吹过，温柔女声唱一首写给夏夜的抒情流行歌",
+    tags: "流行 抒情 治愈",
+    createdAt: "2026-12-22 09:42:18",
+    isFavorite: 1,
+    isAgreed: 1,
+    isCollect: 1,
+    isPublished: true,
+    children: [
+      {
+        id: "demo-track-9701",
+        title: "晚风说晚安",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-evening.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "晚风把云吹成信，月光落在海岸线。"
+      }
+    ]
+  },
+  {
+    id: 9702,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "suno",
+    modelCode: "music_model_suno",
+    modelVersionCode: "chirp-hawk",
+    status: 2,
+    title: "星河入梦",
+    prompt: "安静梦幻的氛围音乐，像在星河下慢慢入睡",
+    tags: "氛围 治愈 梦境",
+    createdAt: "2026-12-22 09:18:06",
+    isFavorite: 0,
+    isAgreed: 0,
+    isCollect: 0,
+    children: [
+      {
+        id: "demo-track-9702",
+        title: "星河入梦",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-starry.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "穿过安静的星群，去遇见发光的梦。"
+      }
+    ]
+  },
+  {
+    id: 9703,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "suno",
+    modelCode: "music_model_suno",
+    modelVersionCode: "chirp-hawk",
+    status: 2,
+    title: "橘子汽水",
+    prompt: "阳光、操场和冰镇汽水，轻快明亮的夏日流行歌",
+    tags: "流行 轻快 夏日",
+    createdAt: "2026-12-22 08:56:32",
+    isFavorite: 1,
+    isAgreed: 1,
+    isCollect: 1,
+    children: [
+      {
+        id: "demo-track-9703",
+        title: "橘子汽水",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-soda.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "气泡跳进阳光里，今天是橘色的晴天。"
+      }
+    ]
+  },
+  {
+    id: 9704,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "mureka",
+    modelCode: "music_model_mureka",
+    modelVersionCode: "mureka-v9.5",
+    status: 2,
+    title: "霓虹街角",
+    prompt: "赛博城市夜景，复古电子节奏和朦胧人声",
+    tags: "电子 复古 城市",
+    createdAt: "2026-12-22 08:31:47",
+    isFavorite: 0,
+    isAgreed: 0,
+    isCollect: 0,
+    children: [
+      {
+        id: "demo-track-9704",
+        title: "霓虹街角",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-neon.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "霓虹落在玻璃窗，城市还在轻轻哼唱。"
+      }
+    ]
+  },
+  {
+    id: 9705,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "mureka",
+    modelCode: "music_model_mureka",
+    modelVersionCode: "mureka-v9.5",
+    status: 2,
+    title: "云端漫步",
+    prompt: "轻盈透明的梦幻电子纯音乐，适合放空和发呆",
+    tags: "梦幻 纯音乐 电子",
+    createdAt: "2026-12-22 08:12:03",
+    isFavorite: 0,
+    isAgreed: 0,
+    isCollect: 0,
+    children: [
+      {
+        id: "demo-track-9705",
+        title: "云端漫步",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-cloud.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "纯音乐"
+      }
+    ]
+  },
+  {
+    id: 9706,
+    workspaceId: DEMO_WORKSPACE_ID,
+    providerCode: "mureka",
+    modelCode: "music_model_mureka",
+    modelVersionCode: "mureka-v9.5",
+    status: 2,
+    title: "雨后书店",
+    prompt: "雨后的小巷和旧书店，温暖木吉他的叙事民谣",
+    tags: "民谣 叙事 温暖",
+    createdAt: "2026-12-22 07:48:25",
+    isFavorite: 1,
+    isAgreed: 1,
+    isCollect: 1,
+    children: [
+      {
+        id: "demo-track-9706",
+        title: "雨后书店",
+        audioUrl: DEMO_MUSIC_PREVIEW_URL,
+        coverUrl: "/assets/demo/music/cover-bookshop.svg",
+        durationSeconds: 180,
+        durationText: "03:00",
+        lyric: "雨停以后翻开旧书，故事从扉页慢慢醒来。"
+      }
+    ]
+  }
+];
+
+export function demoWorkspaceListFixture() {
+  return {
+    code: 200,
+    message: "ok",
+    data: [
+      {
+        id: String(DEMO_WORKSPACE_ID),
+        numericId: DEMO_WORKSPACE_ID,
+        name: "默认工作台",
+        description: "进入工作台后，可进行图片、视频、音乐等 AI 创作。",
+        avatarText: "默",
+        isDefault: true
+      }
+    ]
+  };
+}
+
+export function demoMusicWorksFixture() {
+  const records = DEMO_MUSIC_WORKS.map((work) => ({ ...work, children: work.children.map((child) => ({ ...child })) }));
+  return {
+    code: 200,
+    message: "ok",
+    data: { records, total: records.length, count: records.length, page: 1 }
+  };
+}
+
+export function demoMusicWorkDetailFixture() {
+  return demoMusicWorksFixture();
+}
+
 export function authInfoFixture() {
   const state = getState();
   return {

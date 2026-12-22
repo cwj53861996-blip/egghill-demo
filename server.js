@@ -7,6 +7,9 @@ import {
   authInfoFixture,
   demoModelCatalogFixture,
   demoMusicCapabilitiesFixture,
+  demoMusicWorkDetailFixture,
+  demoMusicWorksFixture,
+  demoWorkspaceListFixture,
   fixtureFor,
   handleControl,
   interceptWrite,
@@ -97,6 +100,21 @@ function handleRequest(req, res) {
         res.end(JSON.stringify(demoMusicCapabilitiesFixture()));
         return;
       }
+      if (requestPath === "/api/baiyinWorkspace/list") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoWorkspaceListFixture()));
+        return;
+      }
+      if (requestPath === "/api/chatLog/chatTaskLog") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoMusicWorksFixture()));
+        return;
+      }
+      if (requestPath === "/api/chatlog/listByIds") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoMusicWorkDetailFixture()));
+        return;
+      }
       if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !isMockReadPath(requestPath)) {
         interceptWrite(req, res).catch(() => res.writeHead(502).end("Bad Gateway"));
         return;
@@ -136,6 +154,11 @@ function handleRequest(req, res) {
   }
   const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, { "Content-Type": MIME[ext] ?? "application/octet-stream" });
+  if (MOCK_MODE && filePath === path.join(ROOT, "index.html")) {
+    const html = fs.readFileSync(filePath, "utf8");
+    res.end(html.replace("</head>", '  <link rel="stylesheet" href="/assets/css/workspace-demo-content.css">\n</head>'));
+    return;
+  }
   if (MOCK_MODE && ext === ".js") {
     const rewrites = PROTOTYPE_JAVA_SCRIPT_REWRITES.filter((item) => filePath.endsWith(item.file));
     if (rewrites.length) {
