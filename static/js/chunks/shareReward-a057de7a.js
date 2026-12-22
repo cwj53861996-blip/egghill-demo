@@ -1,0 +1,1 @@
+const n=5,r=10,t=["️","︎"];function i(n){return Array.from(String(null!=n?n:"")).filter(n=>!t.includes(n)).length}function l(n,r){return i(String(null!=n?n:"").trim())>=r}export{n as S,r as a,i as c,l as i};

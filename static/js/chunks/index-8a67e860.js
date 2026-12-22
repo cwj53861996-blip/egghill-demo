@@ -1,0 +1,1 @@
+import{ec as a,ed as r}from"../main-11e0003a.js";import{l as s,q as e,af as o,a as t,d as m}from"./framework-e697ea4c.js";import"./core-vendor-54b618c3.js";const n=s({__name:"index",setup:s=>(e(()=>{a(r.aiHuman)}),(a,r)=>{const s=o("router-view");return t(),m(s)})});export{n as default};

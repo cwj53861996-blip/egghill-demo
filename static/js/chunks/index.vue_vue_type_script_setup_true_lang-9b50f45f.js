@@ -1,0 +1,1 @@
+import{dT as s}from"../main-11e0003a.js";import{l as a,ak as o,c as e,a as n,d as t,J as i,$ as r}from"./framework-e697ea4c.js";const c=a({__name:"index",props:{icon:{}},setup(a){const c=o(),m=e(()=>({class:c.class||"",style:c.style||"width: 1em; height: 1em"}));return(o,e)=>(n(),t(r(s),i({icon:a.icon},m.value),null,16,["icon"]))}});export{c as _};

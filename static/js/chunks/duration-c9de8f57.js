@@ -1,0 +1,1 @@
+const e=/(秒|s|sec|secs|second|seconds)$/i;function r(r){if(null==r||""===r)return 0;if("number"!=typeof r&&"string"!=typeof r)return 0;const t="number"==typeof r?String(r):r.trim().replace(e,"").trim(),n=Number(t);return!Number.isFinite(n)||n<=0?0:Math.ceil(n)}export{r as p};

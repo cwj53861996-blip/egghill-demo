@@ -1,0 +1,1 @@
+import{aa as a,c as e}from"./framework-e697ea4c.js";const r="/dispatch-center",t="/creation-center",s=1,o=2;function c(){const s=a(),o=e(()=>s.path.startsWith(t)?2:1),c=e(()=>2===o.value?t:r),n=e(()=>2===o.value?"创作订单":"音推订单");return{orderType:o,basePath:c,orderTypeName:n}}export{t as C,r as D,s as O,o as a,c as u};
