@@ -16,6 +16,43 @@ const DEFAULT_STATE = {
   orders: []
 };
 
+
+function demoWorkspaceModel(id, modelType, modelCode, label, desc) {
+  return {
+    id,
+    modelId: id,
+    modelCode,
+    model: modelCode,
+    modelName: label,
+    name: label,
+    label,
+    modelType,
+    desc,
+    description: desc,
+    items: {}
+  };
+}
+
+const DEMO_IMAGE_MODELS = [
+  demoWorkspaceModel(9101, "image", "demo_gt_image_flare", "GT Image 2.6 flare", "创意表现力强，适合高质量视觉图。"),
+  demoWorkspaceModel(9102, "image", "demo_gt_image_sunburst", "GT Image 2.6 sunburst", "光影氛围突出，适合海报和场景图。"),
+  demoWorkspaceModel(9103, "image", "demo_nano_banana_2", "纳米蕉 2", "生成速度快，适合快速试稿和批量出图。"),
+  demoWorkspaceModel(9104, "image", "demo_kling_o3_image", "Kling O3 Image", "细节修改和风格控制能力强。")
+];
+
+const DEMO_VIDEO_MODELS = [
+  demoWorkspaceModel(9201, "video", "demo_happywan", "HappyWan", "支持 45 秒直出与全模态参考（图/视频/音频）"),
+  demoWorkspaceModel(9202, "video", "demo_happywan_prime", "HappyWan-Prime", "HappyWan 高速版，支持 45 秒直出与全模态参考"),
+  demoWorkspaceModel(9203, "video", "demo_seedance_2_5", "Seedance 2.5", "综合表现最强，支持长叙事、精准参考和原生音视频"),
+  demoWorkspaceModel(9204, "video", "demo_pixverse_v7", "PixVerse V7", "支持文生视频、图生视频与参考生视频"),
+  demoWorkspaceModel(9205, "video", "demo_magi_2", "Magi-2", "1080P 视频生成，支持文生、首尾帧与多模态参考"),
+  demoWorkspaceModel(9206, "video", "demo_minimax_h3", "MiniMax H3", "支持文本、图片、视频和音频输入"),
+  demoWorkspaceModel(9207, "video", "demo_wan_3", "Wan 3.0", "参考素材和视频编辑能力较强，适合 MV、产品周边和场景创作"),
+  demoWorkspaceModel(9208, "video", "demo_kling_4", "Kling 4.0", "可灵 4.0 原生多模态：音画同出、智能分镜、主体参考"),
+  demoWorkspaceModel(9209, "video", "demo_seedance_2", "Seedance 2.0", "运镜、动作和多模态理解能力突出，适合剧情和高动态视频。"),
+  demoWorkspaceModel(9210, "video", "demo_seedance_2_fast", "Seedance 2.0 Fast", "快速生成视频，适合高效创作与批量试稿。")
+];
+
 function readJSON(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -176,6 +213,56 @@ export function fixtureFor(urlPath) {
   const file = path.join(RECORDINGS_DIR, `${key}.json`);
   const record = readJSON(file, null);
   return record ? record.body : null;
+}
+
+
+export function demoModelCatalogFixture() {
+  return {
+    code: 200,
+    message: "ok",
+    data: [...DEMO_IMAGE_MODELS, ...DEMO_VIDEO_MODELS].map((model) => ({ ...model, items: { ...model.items } }))
+  };
+}
+
+export function demoMusicCapabilitiesFixture() {
+  return {
+    code: 200,
+    message: "ok",
+    data: {
+      defaultModelVersionCode: "chirp-hawk",
+      modelVersions: [
+        {
+          createPrice: 0,
+          modelCode: "music_model_suno",
+          modelName: "Suno",
+          modelVersionCode: "chirp-hawk",
+          modelVersionName: "Suno V6",
+          modelVersionDescription: "演示音乐模型",
+          providerCode: "suno",
+          providerModelCode: "chirp-hawk",
+          supportsFixedVoice: false,
+          supportsCover: true,
+          supportsReferenceAudio: true,
+          voiceModes: ["custom"]
+        },
+        {
+          createPrice: 0,
+          modelCode: "music_model_mureka",
+          modelName: "Mureka",
+          modelVersionCode: "mureka-v9.5",
+          modelVersionName: "Mureka V9.5",
+          modelVersionDescription: "演示音乐模型",
+          providerCode: "mureka",
+          providerModelCode: "mureka-v9.5",
+          supportsFixedVoice: true,
+          supportsCover: false,
+          supportsReferenceAudio: true,
+          voiceModes: ["custom"]
+        }
+      ],
+      fixedVoices: []
+    }
+  };
 }
 
 export function authInfoFixture() {

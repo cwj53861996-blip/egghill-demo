@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 
 import {
   authInfoFixture,
+  demoModelCatalogFixture,
+  demoMusicCapabilitiesFixture,
   fixtureFor,
   handleControl,
   interceptWrite,
@@ -83,6 +85,16 @@ function handleRequest(req, res) {
       if (requestPath === "/api/auth/getInfo") {
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify(authInfoFixture()));
+        return;
+      }
+      if (requestPath === "/api/aiModel/getAllPublicModel") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoModelCatalogFixture()));
+        return;
+      }
+      if (requestPath === "/api/baiyin/music/capabilities") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoMusicCapabilitiesFixture()));
         return;
       }
       if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !isMockReadPath(requestPath)) {
