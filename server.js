@@ -5,11 +5,13 @@ import { fileURLToPath } from "node:url";
 
 import {
   authInfoFixture,
+  createDemoMediaTask,
   demoModelCatalogFixture,
   demoMusicCapabilitiesFixture,
   demoMusicWorkDetailFixture,
   demoMusicWorksFixture,
   demoWorkspaceListFixture,
+  demoWorkspaceResultsFixture,
   fixtureFor,
   handleControl,
   interceptWrite,
@@ -77,8 +79,21 @@ const server = http.createServer((req, res) => {
   }
 });
 
+async function readJsonRequest(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const raw = Buffer.concat(chunks).toString("utf8").trim();
+  if (!raw) return {};
+  const contentType = String(req.headers["content-type"] || "").toLowerCase();
+  if (contentType.includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(raw));
+  }
+  return JSON.parse(raw);
+}
+
 function handleRequest(req, res) {
-  const requestPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const requestUrl = new URL(req.url, "http://localhost");
+  const requestPath = decodeURIComponent(requestUrl.pathname);
   if (MOCK_MODE && requestPath.startsWith("/__mock__/")) {
     handleControl(req, res).catch(() => res.writeHead(500).end("mock control error"));
     return;
@@ -113,6 +128,34 @@ function handleRequest(req, res) {
       if (requestPath === "/api/chatlog/listByIds") {
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify(demoMusicWorkDetailFixture()));
+        return;
+      }
+      if (requestPath === "/api/baiyinWorkspace/results") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify(demoWorkspaceResultsFixture(Object.fromEntries(requestUrl.searchParams))));
+        return;
+      }
+      if (requestPath === "/api/aiModel/getModelFreeCount" && req.method === "POST") {
+        readJsonRequest(req)
+          .then((body) => {
+            const modelId = Number(body?.modelId) || 0;
+            res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify({
+              code: 200,
+              message: "ok（mock：免费额度与计费）",
+              data: { id: modelId, modelGroupId: modelId, points: 0, singleConsume: 0, billingType: 0, freeTrialsRemaining: 0 }
+            }));
+          })
+          .catch(() => res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }).end("Bad Request"));
+        return;
+      }
+      if (requestPath === "/api/aiModel/createUserTask" && req.method === "POST") {
+        readJsonRequest(req)
+          .then((body) => {
+            res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+            res.end(JSON.stringify(createDemoMediaTask(body)));
+          })
+          .catch(() => res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }).end("Bad Request"));
         return;
       }
       if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !isMockReadPath(requestPath)) {

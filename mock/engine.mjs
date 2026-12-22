@@ -459,6 +459,112 @@ export function demoMusicWorkDetailFixture() {
   return demoMusicWorksFixture();
 }
 
+
+const DEMO_MEDIA_ASSETS = {
+  image: [
+    "/assets/demo/generated/image-mountain.jpg",
+    "/assets/demo/generated/image-desert.jpg",
+    "/assets/demo/generated/image-cat.jpg",
+    "/assets/demo/generated/image-forest.jpg"
+  ],
+  video: [
+    { url: "/assets/demo/generated/video-flower.mp4", poster: "/assets/demo/generated/image-forest.jpg" },
+    { url: "/assets/demo/generated/video-friday.mp4", poster: "/assets/demo/generated/image-cat.jpg" }
+  ]
+};
+
+const demoGeneratedMediaTasks = [];
+const demoMediaCursor = { image: 0, video: 0 };
+let demoMediaTaskId = 781001;
+
+function demoMediaModel(modelId) {
+  return [...DEMO_IMAGE_MODELS, ...DEMO_VIDEO_MODELS].find((model) => Number(model.id) === Number(modelId));
+}
+
+function demoMediaType(body, model) {
+  if (model?.modelType === "video" || model?.modelType === "image") return model.modelType;
+  const hint = String(body?.params?.workspaceResultType || body?.params?.type || body?.type || "").toLowerCase();
+  if (hint.includes("video") || hint.includes("lip_sync")) return "video";
+  return Number(body?.modelId) >= 9200 ? "video" : "image";
+}
+
+export function createDemoMediaTask(body = {}) {
+  const model = demoMediaModel(body.modelId);
+  const type = demoMediaType(body, model);
+  const count = Math.max(1, Math.min(4, Number.parseInt(body.count, 10) || 1));
+  const prompt = String(body.prompt || "").trim() || (type === "video" ? "一段电影感演示视频" : "一张电影感演示图片");
+  const workspaceId = Number(body.workspaceId) || DEMO_WORKSPACE_ID;
+  const incomingParams = body.params && typeof body.params === "object" && !Array.isArray(body.params) ? body.params : {};
+  const modelName = model?.label || incomingParams.modelName || incomingParams.modelCode || (type === "video" ? "HappyWan" : "GT Image 2.6 flare");
+  const ids = [];
+  const assets = [];
+
+  for (let index = 0; index < count; index += 1) {
+    const id = demoMediaTaskId++;
+    const asset = type === "video"
+      ? DEMO_MEDIA_ASSETS.video[demoMediaCursor.video++ % DEMO_MEDIA_ASSETS.video.length]
+      : DEMO_MEDIA_ASSETS.image[demoMediaCursor.image++ % DEMO_MEDIA_ASSETS.image.length];
+    const resultUrl = type === "video" ? asset.url : asset;
+    const posterUrl = type === "video" ? asset.poster : asset;
+    const record = {
+      id,
+      taskId: id,
+      sourceId: String(id),
+      workspaceId,
+      type,
+      status: 2,
+      prompt,
+      resultUrl,
+      coverUrl: posterUrl,
+      thumbUrl: posterUrl,
+      createdAt: new Date().toISOString(),
+      isFavorite: false,
+      params: {
+        ...incomingParams,
+        modelId: Number(body.modelId) || incomingParams.modelId,
+        modelName,
+        count: 1,
+        aspect_ratio: incomingParams.aspect_ratio || incomingParams.ratio || (type === "video" ? "16:9" : "1:1")
+      }
+    };
+    demoGeneratedMediaTasks.unshift(record);
+    ids.push(id);
+    assets.push(resultUrl);
+  }
+
+  return {
+    code: 200,
+    message: "ok（mock：演示任务已生成）",
+    data: { id: ids[0], taskId: ids[0], ids, assets }
+  };
+}
+
+export function demoWorkspaceResultsFixture(params = {}) {
+  const requestedTypes = String(params.types || params.type || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const workspaceId = Number(params.workspaceId) || 0;
+  const page = Math.max(1, Number.parseInt(params.page, 10) || 1);
+  const pageSize = Math.max(1, Math.min(50, Number.parseInt(params.pageSize, 10) || 10));
+  const filtered = demoGeneratedMediaTasks.filter((record) => {
+    const matchesWorkspace = !workspaceId || Number(record.workspaceId) === workspaceId;
+    const matchesType = !requestedTypes.length || requestedTypes.includes(record.type);
+    return matchesWorkspace && matchesType;
+  });
+  const start = (page - 1) * pageSize;
+  const rows = filtered.slice(start, start + pageSize).map((record) => ({
+    ...record,
+    params: { ...record.params },
+    children: undefined
+  }));
+  return {
+    code: 200,
+    message: "ok",
+    data: { rows, total: filtered.length, count: filtered.length, page, pageSize }
+  };
+}
+
 export function authInfoFixture() {
   const state = getState();
   return {
