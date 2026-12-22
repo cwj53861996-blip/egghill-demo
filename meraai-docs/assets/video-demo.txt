@@ -1,0 +1,13 @@
+file 'video-gen-1.jpg'
+duration 1.6
+file 'video-gen-2.jpg'
+duration 1.6
+file 'video-gen-3.jpg'
+duration 1.6
+file 'video-gen-4.jpg'
+duration 1.6
+file 'video-gen-5.jpg'
+duration 1.6
+file 'video-gen-6.jpg'
+duration 2.2
+file 'video-gen-6.jpg'

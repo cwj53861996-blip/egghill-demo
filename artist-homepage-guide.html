@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艺人主页链接获取操作手册</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #ffffff;
+            --surface: #f7f8f7;
+            --soft: #f0f2f0;
+            --glass: rgba(249, 251, 248, 0.92);
+            --text: #172019;
+            --sub: #657168;
+            --muted: #7b877e;
+            --line: #dce4dc;
+            --line2: #d4ded3;
+            --accent: #050505;
+            --accent-text: #ffffff;
+            --lime: #baff38;
+            --hover: rgba(23, 32, 25, 0.07);
+            --shadow-sm: 0 8px 22px rgba(45, 63, 48, 0.06);
+            --shadow-lg: 0 20px 48px rgba(45, 48, 46, 0.13);
+            --primary: var(--accent);
+            --primary-dark: var(--text);
+            --primary-light: var(--soft);
+            --text-sub: var(--sub);
+            --bg: var(--page);
+            --card: var(--surface);
+            --border: var(--line);
+            --shadow: var(--shadow-sm);
+            --radius: 18px;
+        }
+
+        html.dark {
+            color-scheme: dark;
+            --page: #0b0b10;
+            --surface: #191a1e;
+            --soft: #111216;
+            --glass: rgba(18, 19, 22, 0.88);
+            --text: #f1f4f0;
+            --sub: #a1a1aa;
+            --muted: #71717a;
+            --line: rgba(255, 255, 255, 0.10);
+            --line2: rgba(255, 255, 255, 0.18);
+            --accent: #baff38;
+            --accent-text: #090b09;
+            --lime: #baff38;
+            --hover: rgba(241, 244, 241, 0.07);
+            --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.24);
+            --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.28);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        /* ===== 页面主体：两栏布局 ===== */
+        .page {
+            max-width: 1160px;
+            margin: 40px auto 0;
+            padding: 0 28px 70px;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* ===== 左侧固定目录 ===== */
+        .sidebar {
+            position: sticky;
+            top: 28px;
+            background: var(--glass);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px 18px;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            z-index: 20;
+        }
+
+        .sidebar .toc-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar .toc-title .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--soft);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+            padding: 0 11px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 13px;
+            transition: background 0.18s ease, color 0.18s ease;
+            background: transparent;
+        }
+
+        .toc-item:hover {
+            background: var(--hover);
+            color: var(--text);
+        }
+
+        .toc-item.active {
+            background: var(--hover);
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .toc-item .num {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: var(--soft);
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .toc-item.active .num {
+            background: var(--accent);
+            color: var(--accent-text);
+        }
+
+        /* Frontrow 目录图标：品牌渐变徽章（与艺人主页链接徽章一致） */
+        .toc-item .num.num--brand,
+        .toc-item.active .num.num--brand {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+        }
+
+        .toc-item .toc-icon {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .toc-item .name {
+            font-size: 13px;
+        }
+
+        /* ===== 右侧内容区 ===== */
+        .content-main {
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-sub);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow:before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            background: var(--lime);
+        }
+
+        .topbar h1 {
+            margin: 10px 0 8px;
+            font-size: 30px;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            font-weight: 800;
+        }
+
+        .topbar h1 span {
+            color: #82bd14;
+        }
+
+        html.dark .topbar h1 span {
+            color: var(--lime);
+        }
+
+        .topbar .lead {
+            max-width: 620px;
+            margin: 0;
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .theme {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            flex-shrink: 0;
+            transition: background 0.18s ease;
+        }
+
+        .theme:hover {
+            background: var(--soft);
+        }
+
+        .theme i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 12px rgba(186, 255, 56, 0.45);
+        }
+
+        /* ===== 平台区块 ===== */
+        .platform {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 28px;
+            background: linear-gradient(135deg, var(--surface), var(--soft));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .platform-header .p-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--page);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(23, 32, 25, 0.05);
+        }
+
+        .platform-header .p-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Frontrow 无官方 logo：品牌渐变徽章（与艺人主页链接徽章一致） */
+        .platform-header .p-icon--brand {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .platform-header .p-info h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .platform-header .p-intro {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 4px;
+            background: var(--page);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2px 12px;
+            display: inline-block;
+        }
+
+        .platform-body {
+            padding: 26px 28px 30px;
+        }
+
+        /* 开发中占位 */
+        .developing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--text-sub);
+            border: 2px dashed var(--line2);
+            border-radius: 14px;
+            background: var(--soft);
+        }
+
+        .developing .developing-icon {
+            font-size: 42px;
+            opacity: 0.75;
+        }
+
+        .developing p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-sub);
+            letter-spacing: 2px;
+        }
+
+        /* ===== 方式卡片 ===== */
+        .method {
+            margin-bottom: 20px;
+            background: var(--page);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .method:last-child {
+            margin-bottom: 0;
+        }
+
+        .method.open {
+            border-color: var(--line2);
+            box-shadow: 0 4px 16px rgba(23, 32, 25, 0.06);
+        }
+
+        .method-label {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--soft);
+            padding: 14px 18px;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            text-align: left;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .method-label:hover {
+            background: var(--hover);
+        }
+
+        .method-label::before {
+            content: '◆';
+            font-size: 9px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .method-label .arrow {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-sub);
+            transition: transform 0.25s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .method-label:hover .arrow,
+        .method.open .method-label .arrow {
+            color: var(--primary);
+        }
+
+        .method.open .method-label .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* 折叠内容：默认隐藏步骤，点击方式标签后展开 */
+        .method .steps {
+            display: none;
+            padding: 22px 22px 26px;
+        }
+
+        .method.open .steps {
+            display: block;
+            animation: methodIn 0.25s ease;
+        }
+
+        .method.open .steps.grid-multi {
+            display: grid;
+            animation: methodIn 0.25s ease;
+        }
+
+        @keyframes methodIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 步骤 ===== */
+        .steps {
+            position: relative;
+        }
+
+        /* 多列布局（用于手机 App 竖屏截图）：2 列，4 步排成 2×2 */
+        .steps.grid-multi {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px 22px;
+        }
+
+        /* 多列中：步骤纵向排列，文字区等高，保证同行图片顶部对齐 */
+        .steps.grid-multi .step {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0;
+        }
+
+        .steps.grid-multi .step-text {
+            flex: 1 0 auto;
+        }
+
+        /* 手机截图竖屏，限制每格图片高度，避免过长 */
+        .steps.grid-multi .step-image {
+            max-height: 460px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* 步骤：序号绝对定位在 step 内左上角，文字缩进混排，文字可自动换行环绕序号 */
+        .step {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-dot {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: var(--accent-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(23, 32, 25, 0.16);
+        }
+
+        .step-text {
+            padding-left: 40px;
+            font-size: 15px;
+            color: var(--text);
+            padding-top: 5px;
+            line-height: 1.7;
+        }
+
+        .step-text b {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .step-text a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--primary);
+        }
+
+        .step-text a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* 图片栅格容器 */
+        .img-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(1, 1fr);
+            align-items: start;
+        }
+
+        /* 网页版宽屏图：一行可放多张，默认 2 列 */
+        .img-grid.web {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* 手机 App 竖屏图：一行放 3 张 */
+        .img-grid.app {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .img-item {
+            min-width: 0;
+        }
+
+        .step-image {
+            display: block;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-top: 12px;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .step-image:hover {
+            border-color: var(--line2);
+        }
+
+        /* 点击图片可放大预览 */
+        .step-image {
+            cursor: zoom-in;
+        }
+
+        /* 灯箱遮罩 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            padding: 30px;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 92vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            cursor: zoom-out;
+            animation: lightboxIn 0.25s ease;
+        }
+
+        @keyframes lightboxIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox .lb-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            font-size: 38px;
+            color: #fff;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .lightbox .lb-close:hover {
+            opacity: 1;
+        }
+
+        /* ===== 返回顶部 ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.25s ease;
+            z-index: 100;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            color: var(--accent);
+            border-color: var(--line2);
+            transform: translateY(-3px);
+        }
+
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 720px) {
+            .page {
+                padding: 0 14px 40px;
+                margin-top: 20px;
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            /* 侧边栏变顶部横排目录 */
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow: visible;
+                padding: 18px 16px;
+            }
+            .sidebar .toc-title {
+                margin-bottom: 12px;
+            }
+            .toc-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .toc-item {
+                flex: 1 1 auto;
+                justify-content: center;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                border-radius: 10px;
+            }
+            .toc-item.active {
+                border-bottom-color: var(--accent);
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .topbar h1 {
+                font-size: 26px;
+            }
+            .theme {
+                height: 38px;
+            }
+            .platform-body {
+                padding: 22px 20px;
+            }
+            .platform-header {
+                padding: 20px;
+            }
+            /* 手机 App 截图多列：窄屏时仍 2 列但减图高，超窄时单列 */
+            .steps.grid-multi {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px 14px;
+            }
+            .steps.grid-multi .step-image {
+                max-height: 340px;
+            }
+        }
+
+        /* 超窄屏：手机 App 截图降为单列 */
+        @media (max-width: 480px) {
+            .steps.grid-multi {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page">
+
+        <!-- 左侧固定目录 -->
+        <aside class="sidebar">
+            <div class="toc-title">
+                <span class="icon">📑</span>
+                教程目录
+            </div>
+            <nav class="toc-list">
+                <a href="#fangtou" class="toc-item" data-target="fangtou"><span class="num num--brand">F</span><span class="name">Frontrow</span></a>
+                <a href="#qqmusic" class="toc-item" data-target="qqmusic"><img class="toc-icon" src="artist-homepage-guide/logos/qq.png" alt="QQ音乐"><span class="name">QQ音乐</span></a>
+                <a href="#kugou" class="toc-item" data-target="kugou"><img class="toc-icon" src="artist-homepage-guide/logos/kugou.png" alt="酷狗音乐"><span class="name">酷狗音乐</span></a>
+                <a href="#netease" class="toc-item" data-target="netease"><img class="toc-icon" src="artist-homepage-guide/logos/netease.png" alt="网易云音乐"><span class="name">网易云音乐</span></a>
+                <a href="#qishui" class="toc-item" data-target="qishui"><img class="toc-icon" src="artist-homepage-guide/logos/qishui.png" alt="汽水音乐"><span class="name">汽水音乐</span></a>
+            </nav>
+        </aside>
+
+        <!-- 右侧内容 -->
+        <div class="content-main">
+
+        <!-- 顶部标题 -->
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">Artist Homepage Guide</span>
+                <h1>艺人主页链接<span>操作手册</span></h1>
+                <p class="lead">以下各平台均可通过网页版或手机 App 获取艺人主页链接，任选其一即可。</p>
+            </div>
+            <button class="theme" id="themeBtn" type="button"><i></i><span id="themeLabel">暗色模式</span></button>
+        </header>
+
+        <!-- ===== Frontrow ===== -->
+        <section class="platform" id="fangtou">
+            <div class="platform-header">
+                <div class="p-icon p-icon--brand">F</div>
+                <div class="p-info">
+                    <h2>Frontrow</h2>
+                </div>
+            </div>
+            <div class="platform-body">
+
+                <div class="method">
+                    <button class="method-label" type="button">网页版获取<span class="arrow">▼</span></button>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">电脑使用浏览器访问 Frontrow 官网 <a href="https://frontrow.hikoon.com" target="_blank">https://frontrow.hikoon.com</a>，并登录（新用户需要入驻，才有艺人管理）。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Frontrow_网页_操作步骤_1.png" alt="Frontrow网页版操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">在右上角进入<b>艺人工作台</b>页面。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Frontrow_网页_操作步骤_2.png" alt="Frontrow网页版操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">右上角切换到<b>账户总览</b>视图。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Frontrow_网页_操作步骤_3.png" alt="Frontrow网页版操作步骤3">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">4</span>
+                            <p class="step-text">在<b>全部艺人</b>中找到需要发行歌曲的艺人，在右侧操作项中获取<b>主页链接</b>。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Frontrow_网页_操作步骤_4.png" alt="Frontrow网页版操作步骤4">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== QQ音乐 ===== -->
+        <section class="platform" id="qqmusic">
+            <div class="platform-header">
+                <div class="p-icon"><img src="artist-homepage-guide/logos/qq.png" alt="QQ音乐"></div>
+                <div class="p-info">
+                    <h2>QQ音乐</h2>
+                    <div class="p-intro">以下两种方式，任选其一</div>
+                </div>
+            </div>
+            <div class="platform-body">
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 A：网页版获取<span class="arrow">▼</span></button>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">电脑使用浏览器访问 QQ音乐官网 <a href="https://y.qq.com" target="_blank">https://y.qq.com</a>，在搜索框输入艺名搜索。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_网页_操作步骤_1.jpg" alt="QQ音乐网页版操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">在搜索结果中找到目标艺人，点击进入歌手主页。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_网页_操作步骤_2.jpg" alt="QQ音乐网页版操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，在浏览器地址栏复制网址，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_网页_操作步骤_3.jpg" alt="QQ音乐网页版操作步骤3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 B：手机 App 获取<span class="arrow">▼</span></button>
+                    <div class="steps grid-multi">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">手机打开 QQ音乐 App，点击顶部搜索框。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_App_操作步骤_1.jpg" alt="QQ音乐App操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">输入歌手名搜索，找到目标艺人并点击。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_App_操作步骤_2.jpg" alt="QQ音乐App操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，点击右上角<b>分享</b>按钮。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_App_操作步骤_3.jpg" alt="QQ音乐App操作步骤3">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">4</span>
+                            <p class="step-text">点击<b>复制链接</b>，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/Q音_App_操作步骤_4.jpg" alt="QQ音乐App操作步骤4">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 酷狗音乐 ===== -->
+        <section class="platform" id="kugou">
+            <div class="platform-header">
+                <div class="p-icon"><img src="artist-homepage-guide/logos/kugou.png" alt="酷狗音乐"></div>
+                <div class="p-info">
+                    <h2>酷狗音乐</h2>
+                    <div class="p-intro">以下两种方式，任选其一</div>
+                </div>
+            </div>
+            <div class="platform-body">
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 A：网页版获取<span class="arrow">▼</span></button>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">电脑使用浏览器访问酷狗音乐官网 <a href="https://www.kugou.com" target="_blank">https://www.kugou.com</a>，在搜索框输入艺名搜索。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_网页_操作步骤_1.jpg" alt="酷狗音乐网页版操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">在搜索结果中找到目标艺人，点击进入歌手主页。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_网页_操作步骤_2.jpg" alt="酷狗音乐网页版操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，在浏览器地址栏复制网址，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_网页_操作步骤_3.jpg" alt="酷狗音乐网页版操作步骤3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 B：手机 App 获取<span class="arrow">▼</span></button>
+                    <div class="steps grid-multi">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">手机打开酷狗音乐 App，点击顶部搜索框。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_App_操作步骤_1.jpg" alt="酷狗音乐App操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">输入歌手名搜索，找到目标艺人并点击。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_App_操作步骤_2.jpg" alt="酷狗音乐App操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，点击右上角<b>更多</b>中的<b>分享</b>按钮。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_App_操作步骤_3.jpg" alt="酷狗音乐App操作步骤3">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">4</span>
+                            <p class="step-text">点击<b>复制链接</b>，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/酷狗_App_操作步骤_4.jpg" alt="酷狗音乐App操作步骤4">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 网易云音乐 ===== -->
+        <section class="platform" id="netease">
+            <div class="platform-header">
+                <div class="p-icon"><img src="artist-homepage-guide/logos/netease.png" alt="网易云音乐"></div>
+                <div class="p-info">
+                    <h2>网易云音乐</h2>
+                    <div class="p-intro">以下两种方式，任选其一</div>
+                </div>
+            </div>
+            <div class="platform-body">
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 A：网页版获取<span class="arrow">▼</span></button>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">电脑使用浏览器访问网易云音乐官网 <a href="https://music.163.com" target="_blank">https://music.163.com</a>，在搜索框输入艺名搜索。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_网页_操作步骤_1.jpg" alt="网易云音乐网页版操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">在搜索结果中点击<b>歌手</b>栏目，找到目标艺人并点击。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_网页_操作步骤_2.jpg" alt="网易云音乐网页版操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，在浏览器地址栏复制网址，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_网页_操作步骤_3.jpg" alt="网易云音乐网页版操作步骤3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method">
+                    <button class="method-label" type="button">方式 B：手机 App 获取<span class="arrow">▼</span></button>
+                    <div class="steps grid-multi">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">手机打开网易云音乐 App，点击右上角<b>搜索</b>。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_App_操作步骤_1.jpg" alt="网易云音乐App操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">输入歌手名搜索，找到目标艺人并点击。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_App_操作步骤_2.jpg" alt="网易云音乐App操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，点击右上角<b>更多</b>中的<b>分享</b>按钮。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_App_操作步骤_3.jpg" alt="网易云音乐App操作步骤3">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">4</span>
+                            <p class="step-text">点击<b>复制链接</b>，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/网易云_App_操作步骤_4.jpg" alt="网易云音乐App操作步骤4">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== 汽水音乐 ===== -->
+        <section class="platform" id="qishui">
+            <div class="platform-header">
+                <div class="p-icon"><img src="artist-homepage-guide/logos/qishui.png" alt="汽水音乐"></div>
+                <div class="p-info">
+                    <h2>汽水音乐</h2>
+                </div>
+            </div>
+            <div class="platform-body">
+
+                <div class="method">
+                    <button class="method-label" type="button">手机 App 获取<span class="arrow">▼</span></button>
+                    <div class="steps grid-multi">
+                        <div class="step">
+                            <span class="step-dot">1</span>
+                            <p class="step-text">手机打开汽水音乐 App，点击右上角<b>搜索</b>。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/汽水_App_操作步骤_1.jpg" alt="汽水音乐App操作步骤1">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">2</span>
+                            <p class="step-text">输入歌手名搜索，在<b>音乐人</b>栏目中找到目标艺人并点击。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/汽水_App_操作步骤_2.jpg" alt="汽水音乐App操作步骤2">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">3</span>
+                            <p class="step-text">进入歌手主页后，点击右上角<b>更多</b>中的<b>分享</b>按钮。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/汽水_App_操作步骤_3.jpg" alt="汽水音乐App操作步骤3">
+                        </div>
+                        <div class="step">
+                            <span class="step-dot">4</span>
+                            <p class="step-text">点击<b>复制链接</b>，即为艺人主页链接。</p>
+                            <img class="step-image" loading="lazy" src="artist-homepage-guide/汽水_App_操作步骤_4.jpg" alt="汽水音乐App操作步骤4">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        </div><!-- /.content-main -->
+    </main>
+
+
+    <!-- 图片放大预览 -->
+    <div class="lightbox" id="lightbox">
+        <button class="lb-close" id="lbClose" title="关闭">&times;</button>
+        <img id="lbImg" src="" alt="预览大图">
+    </div>
+
+    <!-- 返回顶部 -->
+    <a href="#" class="back-to-top" id="backToTop" title="回到顶部">↑</a>
+
+    <script>
+        // 断开与打开方页面（弹窗）的反向引用，避免本页签反向控制弹窗页面
+        if (window.opener) {
+            window.opener = null;
+        }
+
+        // 主题切换：跟随系统偏好 + localStorage 持久化（亮 / 暗）
+        const rootEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeLabel = document.getElementById('themeLabel');
+        const THEME_KEY = 'mera-artist-guide-theme';
+
+        function applyTheme() {
+            const isDark = rootEl.classList.contains('dark');
+            themeLabel.textContent = isDark ? '亮色模式' : '暗色模式';
+        }
+
+        (function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved !== 'light' && preferDark)) {
+                rootEl.classList.add('dark');
+            }
+            applyTheme();
+        })();
+
+        themeBtn.addEventListener('click', function () {
+            rootEl.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, rootEl.classList.contains('dark') ? 'dark' : 'light');
+            applyTheme();
+        });
+
+        // 返回顶部
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 500) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+        backBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 目录：滚动时高亮当前所在平台
+        const tocItems = document.querySelectorAll('.toc-item');
+        const platforms = document.querySelectorAll('.platform[id]');
+
+        function setActiveToc(id) {
+            tocItems.forEach(function (item) {
+                item.classList.toggle('active', item.getAttribute('data-target') === id);
+            });
+        }
+
+        // 展开某个平台的第一个获取方式
+        function openFirstMethod(platformId) {
+            const sec = document.getElementById(platformId);
+            if (!sec) return;
+            const firstMethod = sec.querySelector('.method');
+            if (firstMethod) {
+                firstMethod.classList.add('open');
+            }
+        }
+
+        // 定位到指定平台：滚动到对应位置并展开其第一个方式
+        function jumpToPlatform(platformId) {
+            const sec = document.getElementById(platformId);
+            if (!sec) return;
+            const top = sec.getBoundingClientRect().top + window.scrollY - 20;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+            openFirstMethod(platformId);
+            setActiveToc(platformId);
+        }
+
+        window.addEventListener('scroll', function () {
+            let currentId = platforms[0] ? platforms[0].id : '';
+            const scrollPos = window.scrollY + 120;
+            platforms.forEach(function (sec) {
+                if (sec.offsetTop <= scrollPos) {
+                    currentId = sec.id;
+                }
+            });
+            setActiveToc(currentId);
+        }, { passive: true });
+
+        // 目录点击：拦截默认锚点，改为平滑滚动 + 展开第一个方式
+        tocItems.forEach(function (item) {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+                jumpToPlatform(this.getAttribute('data-target'));
+            });
+        });
+
+        // 获取方式折叠 / 展开
+        document.querySelectorAll('.method-label').forEach(function (label) {
+            label.addEventListener('click', function () {
+                const method = this.closest('.method');
+                method.classList.toggle('open');
+            });
+        });
+
+        // 页面加载：默认进入 QQ音乐并展开其第一个方式
+        // 若带 hash 索引，则定位到对应平台并展开第一个方式
+        const defaultId = 'qqmusic';
+        const hashTarget = location.hash ? location.hash.slice(1) : '';
+        const startId = hashTarget && document.getElementById(hashTarget) ? hashTarget : defaultId;
+
+        setActiveToc(startId);
+        openFirstMethod(startId);
+
+        // 等待页面渲染完成后平滑滚动到目标平台
+        setTimeout(function () {
+            const sec = document.getElementById(startId);
+            if (sec) {
+                const top = sec.getBoundingClientRect().top + window.scrollY - 20;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+        }, 100);
+
+        // 页签复用场景：弹窗侧再次点击"查看教程"时，本页签被复用且地址栏 hash 发生变化，
+        // 这里监听 hashchange 并跳转到对应平台，同时展开其第一个方式
+        window.addEventListener('hashchange', function () {
+            const id = location.hash ? location.hash.slice(1) : '';
+            if (id && document.getElementById(id)) {
+                setActiveToc(id);
+                openFirstMethod(id);
+                const sec = document.getElementById(id);
+                if (sec) {
+                    const top = sec.getBoundingClientRect().top + window.scrollY - 20;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            }
+        });
+
+        // 图片点击放大预览
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImg');
+        const lbClose = document.getElementById('lbClose');
+
+        function openLightbox(img) {
+            lbImg.src = img.src;
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.step-image').forEach(function (img) {
+            img.addEventListener('click', function () {
+                openLightbox(this);
+            });
+        });
+
+        lbClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox || e.target === lbImg) {
+                closeLightbox();
+            }
+        });
+
+        // 键盘 Esc 关闭
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>

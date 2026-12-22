@@ -1,0 +1,66 @@
+User-agent: *
+Allow: /
+
+# 百度爬虫 - 中国
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
+
+# 百度图片爬虫
+User-agent: Baiduspider-image
+Allow: /
+
+# 百度视频爬虫
+User-agent: Baiduspider-video
+Allow: /
+
+# 百度新闻爬虫
+User-agent: Baiduspider-news
+Allow: /
+
+# 搜狗爬虫 - 中国
+User-agent: Sogou web spider
+Allow: /
+Crawl-delay: 1
+
+# 搜狗图片爬虫
+User-agent: Sogou Pic Spider
+Allow: /
+
+# 360搜索爬虫 - 中国
+User-agent: 360Spider
+Allow: /
+
+# 神马搜索爬虫 - 中国
+User-agent: YisouSpider
+Allow: /
+
+# 谷歌爬虫 - 全球
+User-agent: Googlebot
+Allow: /
+
+# 谷歌图片爬虫
+User-agent: Googlebot-Image
+Allow: /
+
+# 必应爬虫 - 全球
+User-agent: Bingbot
+Allow: /
+
+# 必应图片爬虫
+User-agent: BingPreview
+Allow: /
+
+# 禁止抓取的路径
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*.json$
+Disallow: /404
+Disallow: /500
+
+# 站点地图
+Sitemap: https://ai.hikoon.com/sitemap.xml
+Sitemap: https://ai.hikoon.com/sitemap-geo.xml
+
+# 抓取延迟（毫秒）
+Crawl-delay: 1

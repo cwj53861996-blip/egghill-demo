@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EGGHILL 首页配色方案测试</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-text: #1a1a1c;
+      --c-text-secondary: #5c5c62;
+      --c-text-muted: #8a8a90;
+      --c-card-bg: #ffffff;
+      --c-card-border: rgba(26, 26, 28, 0.06);
+      --c-border: rgba(26, 26, 28, 0.08);
+      --s-pink: #ff165d;
+      --s-orange: #ff9a00;
+      --s-cream: #f6f7d7;
+      --s-teal: #3ec1d3;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #e8e8e5;
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── 顶部控制面板 ── */
+    .control-panel {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .control-panel__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .control-panel__title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .control-panel__title span {
+      background: #1a1a1c;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .control-panel__note {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .color-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8f8f8;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+    }
+    .color-control label {
+      font-size: 12px;
+      color: #666;
+      min-width: 48px;
+    }
+    .color-control input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+    }
+    .color-control input[type="text"] {
+      width: 72px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: 'Orbitron', monospace;
+      text-transform: uppercase;
+    }
+
+    .preset-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .preset-label {
+      font-size: 12px;
+      color: #888;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      padding: 7px 14px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .preset-btn:hover {
+      border-color: #ccc;
+      background: #f8f8f8;
+    }
+    .preset-btn--active {
+      border-color: #1a1a1c;
+      background: #1a1a1c;
+      color: #fff;
+    }
+    .preset-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ── 应用外壳 ── */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 120px);
+    }
+
+    /* 侧边栏 */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      border-right: 1px solid #f0f0f0;
+      padding: 20px 0;
+      flex-shrink: 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px 24px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--s-pink);
+    }
+    .logo__icon {
+      width: 32px;
+      height: 32px;
+      background: var(--s-pink);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+    }
+    .nav-section {
+      margin-bottom: 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      margin: 0 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #5c5c62;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      background: #f5f5f5;
+      color: #1a1a1c;
+    }
+    .nav-item--active {
+      background: var(--s-primary-soft);
+      color: var(--s-primary);
+      font-weight: 500;
+    }
+    .nav-item__icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .nav-submenu {
+      padding: 4px 0 4px 52px;
+    }
+    .nav-subitem {
+      padding: 7px 0;
+      font-size: 13px;
+      color: #8a8a90;
+      cursor: pointer;
+    }
+    .nav-subitem:hover { color: var(--s-primary); }
+
+    /* 主内容区 */
+    .main {
+      flex: 1;
+      min-width: 0;
+      background: var(--s-bg);
+      color: var(--c-text);
+      transition: background 0.3s;
+    }
+    .topbar {
+      height: 64px;
+      background: var(--s-bg);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 28px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+    }
+    .topbar__link {
+      font-size: 13px;
+      color: var(--c-text-secondary);
+      cursor: pointer;
+    }
+    .topbar__link:hover { color: var(--s-primary); }
+    .topbar__btn {
+      padding: 6px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--s-primary);
+      color: var(--s-primary);
+      font-size: 13px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .topbar__user {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #333;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .page-content {
+      padding: 40px 32px 64px;
+      max-width: 1200px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .hero__title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--s-primary);
+      line-height: 1.08;
+    }
+    .hero__tagline {
+      margin-top: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--c-text-secondary);
+    }
+    .hero__subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--c-text-muted);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 48px;
+    }
+    .section__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section__title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--c-text);
+    }
+    .section__desc {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--c-text-muted);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--s-primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--s-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Workbench cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-card-border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--s-primary), var(--s-secondary));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover {
+      border-color: var(--s-primary-soft);
+      box-shadow: 0 8px 24px var(--s-shadow), 0 2px 8px rgba(26,26,28,0.04);
+      transform: translateY(-2px);
+    }
+    .card:hover::before { opacity: 1; }
+    .card__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card__avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .card__avatar--a { background: var(--s-primary-soft); color: var(--s-primary); }
+    .card__avatar--b { background: var(--s-secondary-soft); color: var(--s-secondary); }
+    .card__avatar--c { background: var(--s-accent-soft); color: var(--s-accent); }
+    .card__name-group { min-width: 0; }
+    .card__name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--c-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card__id {
+      font-size: 12px;
+      color: var(--c-text-muted);
+      margin-top: 2px;
+    }
+    .card__desc {
+      font-size: 13px;
+      color: var(--c-text-muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 40px;
+    }
+    .card__actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .card__btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .card__btn--enter {
+      background: var(--s-primary);
+      color: #fff;
+    }
+    .card__btn--enter:hover { background: var(--s-primary-hover); }
+    .card__btn--secondary {
+      background: transparent;
+      border: 1px solid var(--c-card-border);
+      color: var(--c-text-secondary);
+    }
+    .card__btn--secondary:hover {
+      border-color: var(--s-primary);
+      color: var(--s-primary);
+    }
+    .card--create {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 152px;
+      border-style: dashed;
+    }
+    .card--create:hover {
+      border-color: var(--s-primary);
+    }
+
+    /* Hot works */
+    .hot-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(26,26,28,0.04);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .hot-tab {
+      padding: 7px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--c-text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hot-tab--active {
+      background: #fff;
+      color: var(--s-primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .hot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .hot-card {
+      background: var(--c-card-bg);
+      border: 1px solid var(--c-card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .hot-card:hover {
+      box-shadow: 0 8px 24px rgba(26,26,28,0.08);
+      transform: translateY(-2px);
+    }
+    .hot-card__cover {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .hc-0 { background: linear-gradient(135deg, var(--s-primary-soft), var(--s-secondary-soft)); color: var(--s-primary); }
+    .hc-1 { background: linear-gradient(135deg, var(--s-accent-soft), var(--s-primary-soft)); color: var(--s-accent); }
+    .hc-2 { background: linear-gradient(135deg, var(--s-secondary-soft), var(--s-bg)); color: var(--s-secondary); }
+    .hc-3 { background: linear-gradient(135deg, var(--s-primary-soft), var(--s-accent-soft)); color: var(--s-primary); }
+    .hc-4 { background: linear-gradient(135deg, var(--s-accent-soft), var(--s-secondary-soft)); color: var(--s-secondary); }
+    .hc-5 { background: linear-gradient(135deg, var(--s-primary-soft), var(--s-bg)); color: var(--s-accent); }
+    .hot-card__body { padding: 12px 14px; }
+    .hot-card__title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hot-card__sub {
+      font-size: 11px;
+      color: var(--c-text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .page-content { padding: 24px 20px; }
+      .hero__title { font-size: 32px; }
+      .control-row { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="control-panel">
+    <div class="control-panel__header">
+      <div class="control-panel__title">
+        PALETTE LAB
+        <span>首页配色测试台</span>
+      </div>
+      <div class="control-panel__note">
+        只改颜色、不改布局。拖动色块实时预览，或点击右侧预设。
+      </div>
+    </div>
+    <div class="control-row">
+      <div class="color-control">
+        <label>主色</label>
+        <input type="color" id="primaryColor" value="#ff165d">
+        <input type="text" id="primaryText" value="#ff165d" maxlength="7">
+      </div>
+      <div class="color-control">
+        <label>辅色</label>
+        <input type="color" id="secondaryColor" value="#ff9a00">
+        <input type="text" id="secondaryText" value="#ff9a00" maxlength="7">
+      </div>
+      <div class="color-control">
+        <label>背景</label>
+        <input type="color" id="bgColor" value="#f6f7d7">
+        <input type="text" id="bgText" value="#f6f7d7" maxlength="7">
+      </div>
+      <div class="color-control">
+        <label>点缀</label>
+        <input type="color" id="accentColor" value="#3ec1d3">
+        <input type="text" id="accentText" value="#3ec1d3" maxlength="7">
+      </div>
+      <div class="preset-group">
+        <span class="preset-label">预设方案</span>
+        <button class="preset-btn preset-btn--active" data-preset="1">
+          <span class="preset-dot" style="background:#ff165d"></span>方案1
+        </button>
+        <button class="preset-btn" data-preset="2">
+          <span class="preset-dot" style="background:#3ec1d3"></span>方案2
+        </button>
+        <button class="preset-btn" data-preset="3">
+          <span class="preset-dot" style="background:#ff9a00"></span>方案3
+        </button>
+        <button class="preset-btn" data-preset="4">
+          <span class="preset-dot" style="background:#ffffff;border:1px solid #ddd"></span>方案4
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo__icon">M</div>
+        EGGHILL
+      </div>
+      <div class="nav-section">
+        <div class="nav-item nav-item--active">
+          <span class="nav-item__icon">&#8962;</span>
+          首页
+        </div>
+        <div class="nav-item">
+          <span class="nav-item__icon">&#9874;</span>
+          我的工作台
+        </div>
+        <div class="nav-submenu">
+          <div class="nav-subitem">默认工作台</div>
+          <div class="nav-subitem">数字人1</div>
+          <div class="nav-subitem">数字人3</div>
+          <div class="nav-subitem">更多</div>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-item"><span class="nav-item__icon">&#9835;</span>音色库</div>
+        <div class="nav-item"><span class="nav-item__icon">&#128444;</span>图片库</div>
+        <div class="nav-item"><span class="nav-item__icon">&#127909;</span>视频库</div>
+        <div class="nav-item"><span class="nav-item__icon">&#127932;</span>音乐库</div>
+        <div class="nav-item"><span class="nav-item__icon">&#128295;</span>工具库</div>
+      </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main" id="mainArea">
+      <header class="topbar">
+        <span class="topbar__link">我是视频达人</span>
+        <span class="topbar__link">社群</span>
+        <span class="topbar__link">邀请有礼</span>
+        <button class="topbar__btn">充值 8090</button>
+        <div class="topbar__user">U</div>
+      </header>
+
+      <div class="page-content">
+        <section class="hero">
+          <div>
+            <h1 class="hero__title">EGGHILL</h1>
+            <h2 class="hero__tagline">专业 AI 内容创作平台</h2>
+            <p class="hero__subtitle">选择工作台，开始音乐、影像与数字人创作</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__header">
+            <div>
+              <div class="section__title">我的工作台</div>
+              <div class="section__desc">创建专属工作台，开启 AI 创作之旅</div>
+            </div>
+            <button class="btn-primary"><span style="font-size:16px">+</span> 新建工作台</button>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card__header">
+                <div class="card__avatar card__avatar--a">默</div>
+                <div class="card__name-group">
+                  <div class="card__name">默认工作台</div>
+                  <div class="card__id">ID: 147</div>
+                </div>
+              </div>
+              <div class="card__desc">你可以在这里自由进行视频、图片、音乐、数字人等内容创作。</div>
+              <div class="card__actions">
+                <button class="card__btn card__btn--enter">进入工作台</button>
+                <button class="card__btn card__btn--secondary">编辑</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <div class="card__avatar card__avatar--b">2</div>
+                <div class="card__name-group">
+                  <div class="card__name">258</div>
+                  <div class="card__id">ID: 258</div>
+                </div>
+              </div>
+              <div class="card__desc">影像创作工作台，用于视频生成和图片编辑。</div>
+              <div class="card__actions">
+                <button class="card__btn card__btn--enter">进入工作台</button>
+                <button class="card__btn card__btn--secondary">编辑</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <div class="card__avatar card__avatar--c">数</div>
+                <div class="card__name-group">
+                  <div class="card__name">数字人1</div>
+                  <div class="card__id">ID: 336</div>
+                </div>
+              </div>
+              <div class="card__desc">可通过对话持续更新形象、声音、头像和角色描述。</div>
+              <div class="card__actions">
+                <button class="card__btn card__btn--enter">进入工作台</button>
+                <button class="card__btn card__btn--secondary">编辑</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <div class="card__avatar card__avatar--a">数</div>
+                <div class="card__name-group">
+                  <div class="card__name">数字人3</div>
+                  <div class="card__id">ID: 442</div>
+                </div>
+              </div>
+              <div class="card__desc">可通过对话持续更新形象、声音、头像和角色描述。</div>
+              <div class="card__actions">
+                <button class="card__btn card__btn--enter">进入工作台</button>
+                <button class="card__btn card__btn--secondary">编辑</button>
+              </div>
+            </div>
+            <div class="card card--create">
+              <div style="text-align:center">
+                <div style="font-size:28px;color:var(--c-text-muted);margin-bottom:8px">+</div>
+                <div style="font-size:14px;color:var(--c-text-secondary);font-weight:500">新建工作台</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__header">
+            <div>
+              <div class="section__title">热门作品</div>
+              <div class="section__desc">发现社区优质创作，获取灵感</div>
+            </div>
+          </div>
+          <div class="hot-tabs">
+            <button class="hot-tab hot-tab--active">音乐广场</button>
+            <button class="hot-tab">影像广场</button>
+          </div>
+          <div class="hot-grid">
+            <div class="hot-card"><div class="hot-card__cover hc-0">&#9835;</div><div class="hot-card__body"><div class="hot-card__title">星空下的旋律</div><div class="hot-card__sub">创作者 · 3天前</div></div></div>
+            <div class="hot-card"><div class="hot-card__cover hc-1">&#9654;</div><div class="hot-card__body"><div class="hot-card__title">城市漫游 Vlog</div><div class="hot-card__sub">创作者 · 5天前</div></div></div>
+            <div class="hot-card"><div class="hot-card__cover hc-2">&#9835;</div><div class="hot-card__body"><div class="hot-card__title">夏日和弦</div><div class="hot-card__sub">创作者 · 1周前</div></div></div>
+            <div class="hot-card"><div class="hot-card__cover hc-3">&#9786;</div><div class="hot-card__body"><div class="hot-card__title">AI 说书人</div><div class="hot-card__sub">创作者 · 2周前</div></div></div>
+            <div class="hot-card"><div class="hot-card__cover hc-4">&#9835;</div><div class="hot-card__body"><div class="hot-card__title">电子梦境</div><div class="hot-card__sub">创作者 · 3周前</div></div></div>
+            <div class="hot-card"><div class="hot-card__cover hc-5">&#9654;</div><div class="hot-card__body"><div class="hot-card__title">时光剪影</div><div class="hot-card__sub">创作者 · 1月前</div></div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const presets = {
+      1: { primary: '#ff165d', secondary: '#ff9a00', bg: '#f6f7d7', accent: '#3ec1d3' },
+      2: { primary: '#3ec1d3', secondary: '#ff165d', bg: '#f6f7d7', accent: '#ff9a00' },
+      3: { primary: '#ff9a00', secondary: '#ff165d', bg: '#f6f7d7', accent: '#3ec1d3' },
+      4: { primary: '#ff165d', secondary: '#ff9a00', bg: '#ffffff', accent: '#3ec1d3' },
+    };
+
+    const inputs = {
+      primary: document.getElementById('primaryColor'),
+      secondary: document.getElementById('secondaryColor'),
+      bg: document.getElementById('bgColor'),
+      accent: document.getElementById('accentColor'),
+    };
+    const texts = {
+      primary: document.getElementById('primaryText'),
+      secondary: document.getElementById('secondaryText'),
+      bg: document.getElementById('bgText'),
+      accent: document.getElementById('accentText'),
+    };
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      } : null;
+    }
+
+    function darken(hex, amount) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return hex;
+      const r = Math.max(0, Math.floor(rgb.r * (1 - amount)));
+      const g = Math.max(0, Math.floor(rgb.g * (1 - amount)));
+      const b = Math.max(0, Math.floor(rgb.b * (1 - amount)));
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    function applyColors(colors) {
+      const root = document.documentElement;
+      root.style.setProperty('--s-primary', colors.primary);
+      root.style.setProperty('--s-secondary', colors.secondary);
+      root.style.setProperty('--s-bg', colors.bg);
+      root.style.setProperty('--s-accent', colors.accent);
+      root.style.setProperty('--s-primary-hover', darken(colors.primary, 0.12));
+      root.style.setProperty('--s-primary-soft', colors.primary + '14'); // 08 alpha
+      root.style.setProperty('--s-secondary-soft', colors.secondary + '14');
+      root.style.setProperty('--s-accent-soft', colors.accent + '14');
+      root.style.setProperty('--s-shadow', colors.primary + '14');
+
+      inputs.primary.value = colors.primary;
+      inputs.secondary.value = colors.secondary;
+      inputs.bg.value = colors.bg;
+      inputs.accent.value = colors.accent;
+      texts.primary.value = colors.primary;
+      texts.secondary.value = colors.secondary;
+      texts.bg.value = colors.bg;
+      texts.accent.value = colors.accent;
+    }
+
+    Object.keys(inputs).forEach(key => {
+      inputs[key].addEventListener('input', (e) => {
+        const colors = {
+          primary: inputs.primary.value,
+          secondary: inputs.secondary.value,
+          bg: inputs.bg.value,
+          accent: inputs.accent.value,
+        };
+        colors[key] = e.target.value;
+        applyColors(colors);
+        updatePresetActive(null);
+      });
+      texts[key].addEventListener('change', (e) => {
+        let val = e.target.value;
+        if (!val.startsWith('#')) val = '#' + val;
+        if (!/^#[0-9A-Fa-f]{6}$/.test(val)) return;
+        const colors = {
+          primary: inputs.primary.value,
+          secondary: inputs.secondary.value,
+          bg: inputs.bg.value,
+          accent: inputs.accent.value,
+        };
+        colors[key] = val;
+        applyColors(colors);
+        updatePresetActive(null);
+      });
+    });
+
+    function updatePresetActive(activeKey) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('preset-btn--active', btn.dataset.preset === activeKey);
+      });
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        applyColors(presets[key]);
+        updatePresetActive(key);
+      });
+    });
+
+    // init
+    applyColors(presets[1]);
+  </script>
+</body>
+</html>

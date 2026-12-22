@@ -1,0 +1,11 @@
+file 'dh-create-home.jpg'
+duration 1.6
+file 'dh-create-world.jpg'
+duration 1.6
+file 'dh-create-identity.jpg'
+duration 1.6
+file 'dh-create-persona.jpg'
+duration 1.6
+file 'dh-create-success.jpg'
+duration 2.2
+file 'dh-create-success.jpg'

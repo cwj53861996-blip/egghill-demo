@@ -1,6 +1,6 @@
-# MeraAI 原型项目（mera-prototype）
+# EGGHILL / MeraAI 原型项目（mera-prototype）
 
-本项目将 [MeraAI 官网首页](https://www.meraai.cn/homePage) 一比一镜像到本地，作为后续原型开发的基础。镜像内容为官方站点的编译产物（SPA），保存在 `static/` 目录中，入口为根目录 `index.html`。
+本项目将最新 EGGHILL 前端构建产物镜像到本地，作为原型开发和评审的基础。当前同步来源为 `pcWeb` 仓库 `test_new` 分支的 `b040814e`，编译后的 SPA 资源保存在 `static/`，入口为根目录 `index.html`。
 
 ## 快速开始
 
